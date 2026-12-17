@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+  ["我今天工作太忙了，没有时间看书，明天再看吧！", "Wǒ jīntiān gōngzuò tài máng le, méiyǒu shíjiān kàn shū, míngtiān zài kàn ba!", "Hoy estuve demasiado ocupado en el trabajo y no tuve tiempo de leer, ¡mejor leo mañana!"],
+  ["请慢说，我听不懂，你可以再说吗？", "Qǐng màn shuō, wǒ tīngbudǒng, nǐ kěyǐ zài shuō ma?", "Por favor habla despacio, no entiendo, ¿puedes decirlo de nuevo?"],
+  ["这首歌非常好听，我们再听吧！", "Zhè shǒu gē fēicháng hǎotīng, wǒmen zài tīng ba!", "Esta canción suena muy bien, ¡escuchémosla otra vez!"],
+  ["今天天气不好，我们周末再去走走吧！", "Jīntiān tiānqì bù hǎo, wǒmen zhōumò zài qù zǒuzou ba!", "Hoy el clima no está bueno, ¡mejor vamos a dar una vuelta el fin de semana!"],
+  ["她做的饭太好吃了，我想再吃！", "Tā zuò de fàn tài hǎochī le, wǒ xiǎng zài chī!", "¡La comida que ella prepara está demasiado rica, quiero comer otra vez!"],
+  ["我现在不想喝水，明天早上再喝咖啡吧。", "Wǒ xiànzài bù xiǎng hē shuǐ, míngtiān zǎoshang zài hē kāfēi ba.", "Ahora no quiero tomar agua, mañana por la mañana mejor tomo café."],
+  ["那个问题我不知道，我明天再去学校问他。", "Nàge wèntí wǒ bù zhīdào, wǒ míngtiān zài qù xuéxiào wèn tā.", "Esa pregunta no la sé, mañana iré de nuevo a la escuela a preguntarle a él."],
+  ["他今天很晚睡觉，明天早上不想再早去工作了。", "Tā jīntiān hěn wǎn shuìjiào, míngtiān zǎoshang bù xiǎng zài zǎo qù gōngzuò le.", "Él se durmió muy tarde hoy, mañana por la mañana ya no quiere ir temprano a trabajar otra vez."],
+  ["你昨天买的那杯咖啡很好喝，我们今天再去买两杯吧！", "Nǐ zuótiān mǎi de nà bēi kāfēi hěn hǎohē, wǒmen jīntiān zài qù mǎi liǎng bēi ba!", "Esa taza de café que compraste ayer estaba muy rica, ¡hoy vamos otra vez a comprar dos tazas!"],
+  ["我很高兴认识你，我们明天再见了！", "Wǒ hěn gāoxìng rènshi nǐ, wǒmen míngtiān zàijiàn le!", "Me da mucho gusto conocerte, ¡nos vemos de nuevo mañana!"]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我是学生。", "Wǒ shì xuésheng.", "Yo soy estudiante."],
+  ["我喜欢喝茶。", "Wǒ xǐhuan hē chá.", "Me gusta beber té."],
+  ["我住在墨西哥。", "Wǒ zhù zài Mòxīgē.", "Vivo en México."],
+  ["我会说西班牙语。", "Wǒ huì shuō Xībānyáyǔ.", "Sé hablar español."],
+  ["我在学中文。", "Wǒ zài xué Zhōngwén.", "Estoy estudiando chino."],
+  ["我有一本书。", "Wǒ yǒu yì běn shū.", "Tengo un libro."],
+  ["我想去中国。", "Wǒ xiǎng qù Zhōngguó.", "Quiero ir a China."],
+  ["我每天早上跑步。", "Wǒ měi tiān zǎoshang pǎobù.", "Corro todas las mañanas."],
+  ["我的家很大。", "Wǒ de jiā hěn dà.", "Mi casa es grande."],
+  ["我很高兴认识你。", "Wǒ hěn gāoxìng rènshi nǐ.", "Mucho gusto en conocerte."]
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

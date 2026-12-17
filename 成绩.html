@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["好成绩。", "Hǎo chéngjì.", "Buenas calificaciones."],
+  ["看成绩。", "Kàn chéngjì.", "Ver las calificaciones."],
+  ["他的成绩很好。", "Tā de chéngjì hěn hǎo.", "Sus calificaciones son muy buenas."],
+  ["你问了成绩吗？", "Nǐ wèn le chéngjì ma?", "¿Preguntaste por las calificaciones?"],
+  ["我昨天知道了成绩。", "Wǒ zuótiān zhīdào le chéngjì.", "Ayer supe las calificaciones."],
+  ["妹妹的中文成绩非常棒。", "Mèimei de Zhōngwén chéngjì fēicháng bàng.", "Las calificaciones de chino de mi hermana menor son excelentes."],
+  ["弟弟因为成绩不好，今天不快乐。", "Dìdi yīnwèi chéngjì bù hǎo, jīntiān bù kuàilè.", "Mi hermano menor no está feliz hoy porque sus calificaciones son malas."],
+  ["老师在教室里表扬了成绩好的学生。", "Lǎoshī zài jiàoshì lǐ biǎoyáng le chéngjì hǎo de xuésheng.", "El profesor elogió en el salón de clases a los estudiantes con buenas calificaciones."],
+  ["如果你天天熬夜，学习成绩肯定会变差。", "Rúguǒ nǐ tiāntiān áoyè, xuéxí chéngjì kěndìng huì biàn chà.", "Si te desvelas todos los días, tus calificaciones de estudio seguro van a empeorar."],
+  ["爸爸看到哥哥的考试成绩，非常高兴地笑了。", "Bàba kàndào gēge de kǎoshì chéngjì, fēicháng gāoxìng de xiào le.", "Papá vio los resultados del examen de mi hermano mayor y sonrió muy contento."],
+  ["她虽然觉得自己很笨，但是这一次的成绩非常高。", "Tā suīrán juéde zìjǐ hěn bèn, dànshì zhè yī cì de chéngjì fēicháng gāo.", "Aunque ella siente que es muy torpe, esta vez su calificación fue muy alta."],
+  ["阿姨告诉我，只要按时来上课，你的成绩就会慢慢变好。", "Āyí gàosu wǒ, zhǐyào ànshí lái shàngkè, nǐ de chéngjì jiù huì mànmàn biànhǎo.", "La tía me dijo que, con tal de que vengas a clase a tiempo, tus calificaciones mejorarán poco a poco."],
+  ["姐姐昨天晚上一直在办公室看表格，为了计算大家的成绩。", "Jiějie zuótiān wǎnshang yīzhí zài bàngōngshì kàn biǎogé, wèile jìsuàn dàjiā de chéngjì.", "Ayer por la noche mi hermana mayor estuvo mirando tablas en la oficina para calcular las calificaciones de todos."],
+  ["不管这次的成绩好不好，我们周末都打算一起去吃晚饭。", "Bùguǎn zhè cì de chéngjì hǎo bù hǎo, wǒmen zhōumò dōu dǎsuàn yīqǐ qù chī wǎnfàn.", "Sin importar si las calificaciones de esta vez son buenas o malas, el fin de semana planeamos ir a cenar juntos."],
+  ["妈妈说，我不应该因为一次成绩差就不高兴，只要不再熬夜，明天一定能做好。", "Māma shuō, wǒ bù yīnggāi yīnwèi yī cì chéngjì chà jiù bù gāoxìng, zhǐyào bù zài áoyè, míngtiān yīdìng néng zuòhǎo.", "Mamá dice que no debería ponerme triste por una sola mala calificación; con tal de que no vuelva a desvelarme, mañana seguro lo podré hacer bien."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["看包裹。", "Kàn bāoguǒ.", "Mira el paquete."],
+  ["大包裹。", "Dà bāoguǒ.", "Paquete grande."],
+  ["包裹来了。", "Bāoguǒ lái le.", "Ya llegó el paquete."],
+  ["这是你的包裹吗？", "Zhè shì nǐ de bāoguǒ ma?", "¿Este es tu paquete?"],
+  ["我昨天买了包裹。", "Wǒ zuótiān mǎi le bāoguǒ.", "Ayer recibí un paquete."],
+  ["妈妈在门旁边放了包裹。", "Māma zài mén pángbiān fàng le bāoguǒ.", "Mamá puso el paquete junto a la puerta."],
+  ["这个包裹里面有两本书。", "Zhège bāoguǒ lǐmiàn yǒu liǎng běn shū.", "Dentro de este paquete hay dos libros."],
+  ["哥哥去办公室拿他的包裹了。", "Gēge qù bàngōngshì ná tā de bāoguǒ le.", "Mi hermano mayor fue a la oficina a recoger su paquete."],
+  ["妹妹今天早上非常高兴，因为她的包裹按时到了。", "Mèimei jīntiān zǎoshang fēicháng gāoxìng, yīnwèi tā de bāoguǒ ànshí dào le.", "Mi hermana menor estuvo muy contenta hoy por la mañana porque su paquete llegó a tiempo."],
+  ["阿姨告诉我，这个大包裹包含了一件白衬衫和很多饼干。", "Āyí gàosu wǒ, zhège dà bāoguǒ bāohán le yī jiàn bái chènshān hé hěn duō bǐnggān.", "La tía me dijo que este paquete grande contiene una camisa blanca y muchas galletas."],
+  ["抱歉，我昨天工作太忙，忘了帮你去宾馆拿那个包裹。", "Bàoqiàn, wǒ zuótiān gōngzuò tài máng, wàng le bāng nǐ qù bīnguǎn ná nàge bāoguǒ.", "Disculpa, ayer tuve demasiado trabajo y olvidé ayudarte a recoger ese paquete en el hotel."],
+  ["爸爸说，虽然从北方寄来的包裹比较贵，但是里面都是宝贵的东西。", "Bàba shuō, suīrán cóng běifāng jì lái de bāoguǒ bǐjiào guì, dànshì lǐmiàn dōu shì bǎoguì de dōngxi.", "Papá dice que aunque el paquete enviado desde el norte es relativamente caro, todo lo que hay adentro son cosas valiosas."],
+  ["弟弟昨天在安静的房间里等了很长时间，就是为了看他的包裹什么时候出现。", "Dìdi zuótiān zài ānjìng de fángjiān lǐ děng le hěn cháng shíjiān, jiùshì wèile kàn tā de bāoguǒ shénme shíhou chūxiàn.", "Ayer mi hermano menor esperó mucho tiempo en su cuarto tranquilo solo para ver cuándo aparecía su paquete."],
+  ["姐姐明天打算坐飞机去北京，所以今天晚上必须把所有的包裹都安排好。", "Jiějie míngtiān dǎsuàn zuò fēijī qù Běijīng, suǒyǐ jīntiān wǎnshang bìxū bǎ suǒyǒu de bāoguǒ dōu ānpái hǎo.", "Mi hermana mayor planea ir en avión a Pekín mañana, así que esta noche tiene que dejar organizados todos los paquetes."],
+  ["不管明天的天气是冷还是热，我都保证按时起床，先喝一杯牛奶，再去帮朋友办理这个大包裹。", "Bùguǎn míngtiān de tiānqì shì lěng háishi rè, wǒ dōu bǎozhèng ànshí qǐchuáng, xiān hē yī bēi niúnǎi, zài qù bāng péngyǒu bànlǐ zhège dà bāoguǒ.", "Sin importar si el clima de mañana es frío o caluroso, prometo levantarme a tiempo, tomar primero un vaso de leche y luego ir a ayudar a mi amigo a tramitar este paquete grande."]
+
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["爱惜书。", "Àixī shū.", "Cuida los libros."],
+  ["爱惜时间。", "Àixī shíjiān.", "Valora el tiempo."],
+  ["他很爱惜书。", "Tā hěn àixī shū.", "Él cuida mucho los libros."],
+  ["我们应该爱惜水。", "Wǒmen yīnggāi àixī shuǐ.", "Deberíamos cuidar el agua."],
+  ["你要爱惜自己的衣服。", "Nǐ yào àixī zìjǐ de yīfu.", "Tienes que cuidar tu propia ropa."],
+  ["爸爸总是告诉我们要爱惜时间。", "Bàba zǒngshì gàosu wǒmen yào àixī shíjiān.", "Papá siempre nos dice que debemos valorar el tiempo."],
+  ["弟弟非常爱惜妈妈昨天给他买的狗。", "Dìdi fēicháng àixī māma zuótiān gěi tā mǎi de gǒu.", "Mi hermano menor cuida mucho al perro que mamá le compró ayer."],
+  ["如果你不爱惜身体，天天熬夜，很快就会生病。", "Rúguǒ nǐ bù àixī shēntǐ, tiāntiān áoyè, hěn kuài jiù huì shēngbìng.", "Si no cuidas tu cuerpo y te desvelas todos los días, muy pronto te vas a enfermar."],
+  ["老师在教室里说，大家必须爱惜学校的每一本书。", "Lǎoshī zài jiàoshì lǐ shuō, dàjiā bìxū àixī xuéxiào de měi yī běn shū.", "El profesor dijo en el salón de clases que todos deben cuidar cada libro de la escuela."],
+  ["哥哥不但非常爱惜时间，而且每天都按时到办公室工作。", "Gēge bùdàn fēicháng àixī shíjiān, érqiě měitiān dōu ànshí dào bàngōngshì gōngzuò.", "Mi hermano mayor no solo valora mucho el tiempo, sino que además llega a tiempo todos los días a trabajar a la oficina."],
+  ["阿姨告诉我，工作再忙也要爱惜身体，早点回家吃饭和睡觉。", "Āyí gàosu wǒ, gōngzuò zài máng yě yào àixī shēntǐ, zǎodiǎn huíjiā chīfàn hé shuìjiào.", "La tía me dijo que, por muy ocupado que esté el trabajo, también hay que cuidar el cuerpo y volver temprano a casa a comer y dormir."],
+  ["她非常爱惜这件白衬衫，因为这是姐姐去年在北方给她买的。", "Tā fēicháng àixī zhè jiàn bái chènshān, yīnwèi shì jiějie qùnián zài běifāng gěi tā mǎi de.", "Ella cuida mucho esta camisa blanca porque se la compró su hermana mayor en el norte el año pasado."],
+  ["虽然这本关于爱情的书非常老了，但是我还是很爱惜它，每天都看。", "Suīrán zhè běn guānyú àiqíng de shū fēicháng lǎo le, dànshì wǒ háishi hěn àixī tā, měitiān dōu kàn.", "Aunque este libro sobre el amor ya es muy viejo, todavía lo cuido mucho y lo leo todos los días."],
+  ["妈妈说，我们现在有这么好的学习环境，一定要爱惜时间，好好学习中文。", "Māma shuō, wǒmen xiànzài yǒu zhème hǎo de xuéxí huánjìng, yīdìng yào àixī shíjiān, hǎohǎo xuéxí Zhōngwén.", "Mamá dice que ahora tenemos un ambiente de estudio tan bueno que sin duda debemos valorar el tiempo y estudiar bien chino."],
+  ["不管今天的工作有多忙，我都保证会爱惜身体，不再熬夜喝咖啡，按时休息。", "Bùguǎn jīntiān de gōngzuò yǒu duō máng, wǒ dōu bǎozhèng huì àixī shēntǐ, bù zài áoyè hē kāfēi, ànshí xiūxi.", "Sin importar qué tan ocupado esté el trabajo hoy, prometo que cuidaré mi cuerpo, no volveré a desvelarme tomando café y descansaré a tiempo."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

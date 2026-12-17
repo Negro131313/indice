@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["看船。", "Kàn chuán.", "Mira el barco."],
+  ["大船。", "Dà chuán.", "Barco grande."],
+  ["船来了。", "Chuán lái le.", "Ya llegó el barco."],
+  ["你想坐船吗？", "Nǐ xiǎng zuò chuán ma?", "¿Quieres ir en barco?"],
+  ["他昨天去了船上。", "Tā zuótiān qù le chuán shàng.", "Él subió al barco ayer."],
+  ["爸爸喜欢看大船。", "Bàba xǐhuān kàn dà chuán.", "A papá le gusta ver barcos grandes."],
+  ["周末我们一起去坐船吧。", "Zhōumò wǒmen yīqǐ qù zuò chuán ba.", "El fin de semana vamos juntos a pasear en barco."],
+  ["哥哥在船上喝了一杯咖啡。", "Gēge zài chuán shàng hē le yī bēi kāfēi.", "Mi hermano mayor tomó una taza de café en el barco."],
+  ["因为今天天气不好，所以船晚点了。", "Yīnwèi jīntiān tiānqì bù hǎo, suǒyǐ chuán wǎndiǎn le.", "Como hoy hace mal tiempo, el barco se retrasó."],
+  ["阿姨说，坐船比坐飞机便宜一点。", "Āyí shuō, zuò chuán bǐ zuò fēijī piányi yīdiǎn.", "La tía dice que ir en barco es un poco más barato que ir en avión."],
+  ["妹妹觉得，在船上看水非常安静和快乐。", "Mèimei juéde, zài chuán shàng kàn shuǐ fēicháng ānjìng hé kuàilè.", "Mi hermana menor siente que ver el agua desde el barco es muy tranquilo y alegre."],
+  ["弟弟昨天在船上吃了很多饼干，现在不想吃饭了。", "Dìdi zuótiān zài chuán shàng chī le hěn duō bǐnggān, xiànzài bù xiǎng chīfàn le.", "Ayer mi hermano menor comió muchas galletas en el barco y ahora no quiere cenar."],
+  ["虽然他在船上熬夜看书，但是早上还是按时起床了。", "Suīrán tā zài chuán shàng áoyè kànshū, dànshì zǎoshang háishi ànshí qǐchuáng le.", "Aunque se desveló leyendo en el barco, por la mañana igual se levantó a tiempo."],
+  ["姐姐昨天在船上认识了一个非常棒的北方朋友，他们一起喝了水。", "Jiějie zuótiān zài chuán shàng rènshi le yī gè fēicháng bàng de běifāng péngyǒu, tāmen yīqǐ hē le shuǐ.", "Ayer en el barco mi hermana mayor conoció a un amigo del norte excelente y tomaron agua juntos."],
+  ["抱歉，我昨天忘了告诉你，去北方的船今天早上已经走了，我们改天再去吧。", "Bàoqiàn, wǒ zuótiān wàng le gàosu nǐ, qù běifāng de chuán jīntiān zǎoshang yǐjīng zǒu le, wǒmen gǎitiān zài qù ba.", "Disculpa, ayer olvidé decirte que el barco hacia el norte ya salió esta mañana; mejor vayamos otro día."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["别笨。", "Bié bèn.", "No seas tonto."],
+  ["他很笨。", "Tā hěn bèn.", "Él es muy tonto."],
+  ["我不是笨。", "Wǒ bù shì bèn.", "No soy tonto."],
+  ["你觉得他笨吗？", "Nǐ juéde tā bèn ma?", "¿Crees que él es tonto?"],
+  ["妹妹说我太笨了。", "Mèimei shuō wǒ tài bèn le.", "Mi hermana menor dice que soy demasiado tonto."],
+  ["弟弟写字的时候很笨。", "Dìdi xiězì de shíhou hěn bèn.", "Mi hermano menor es muy torpe cuando escribe caracteres."],
+  ["别因为一次考试不好就觉得自己笨。", "Bié yīnwèi yī cì kǎoshì bù hǎo jiù juéde zìjǐ bèn.", "No te sientas tonto solo porque un examen te salió mal."],
+  ["他虽然觉得自己很笨，但是学习中文非常努力。", "Tā suīrán juéde zìjǐ hěn bèn, dànshì xuéxí Zhōngwén fēicháng nǔlì.", "Aunque él cree que es muy tonto, estudia chino con mucho esfuerzo."],
+  ["妈妈说，没有笨学生，只有晚上熬夜不睡觉的人。", "Māma shuō, méiyǒu bèn xuésheng, zhǐyǒu wǎnshang áoyè bù shuìjiào de rén.", "Mamá dice que no hay alumnos tontos, solo gente que se desvela por la noche y no duerme."],
+  ["我昨天在学校问了一个笨问题，但是老师没有笑我。", "Wǒ zuótiān zài xuéxiào wèn le yī gè bèn wèntí, dànshì lǎoshī méiyǒu xiào wǒ.", "Ayer en la escuela hice una pregunta tonta, pero el profesor no se rió de mí."],
+  ["哥哥以前觉得自己很笨，后来每天来办公室练习才变好了。", "Gēge yǐqián juéde zìjǐ hěn bèn, hòulái měitiān lái bàngōngshì liànxí cái biànhǎo le.", "Antes mi hermano mayor pensaba que era muy tonto, luego vino todos los días a la oficina a practicar y por fin mejoró."],
+  ["阿姨告诉我们，不管别人怎么说，都不要觉得自己笨，要相信自己。", "Āyí gàosu wǒmen, bùguǎn biérén zěnme shuō, dōu bùyào juéde zìjǐ bèn, yào xiāngxìn zìjǐ.", "La tía nos dijo que, sin importar lo que digan los demás, no nos sintamos tontos y que confiemos en nosotros mismos."],
+  ["她虽然觉得自己做饭很笨，但是今天还是和朋友一起在家里做了晚饭。", "Tā suīrán juéde zìjǐ zuòfàn hěn bèn, dànshì jīntiān háishi hé péngyǒu yīqǐ zài jiālǐ zuò le wǎnfàn.", "Aunque ella siente que es muy torpe cocinando, hoy de todos modos preparó la cena en casa junto con su amigo."],
+  ["我以前听不懂中文的时候也觉得自己很笨，现在每天看书和喝咖啡，已经好多了。", "Wǒ yǐqián tīngbudǒng Zhōngwén de shíhou yě juéde zìjǐ hěn bèn, xiànzài měitiān kànshū hé hē kāfēi, yǐjīng hǎo duō le.", "Antes, cuando no entendía chino, también me sentía muy tonto; ahora leo y tomo café todos los días, y ya estoy mucho mejor."],
+  ["不管今天的问题有多难，你都不笨，只要按时来上课、不熬夜，就一定能学会。", "Bùguǎn jīntiān de wèntí yǒu duō nán, nǐ dōu bù bèn, zhǐyào ànshí lái shàngkè, bù áoyè, jiù yīdìng néng xuéhuì.", "Sin importar qué tan difícil sea el problema de hoy, no eres tonto; mientras vengas a clase a tiempo y no te desveles, seguro lo aprenderás."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

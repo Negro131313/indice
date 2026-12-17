@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["很安静。", "Hěn ānjìng.", "Muy tranquilo."],
+  ["家很安静。", "Jiā hěn ānjìng.", "La casa es muy tranquila."],
+  ["请安静一点。", "Qǐng ānjìng yīdiǎn.", "Por favor, guarda un poco de silencio."],
+  ["教室里很安静。", "Jiàoshì lǐ hěn ānjìng.", "El salón de clases está muy silencioso."],
+  ["他喜欢安静的地方。", "Tā xǐhuān ānjìng de dìfang.", "A él le gustan los lugares tranquilos."],
+  ["晚上家里非常安静。", "Wǎnshang jiālǐ fēicháng ānjìng.", "Por la noche la casa está muy tranquila."],
+  ["妹妹在安静地写字。", "Mèimei zài ānjìng de xiězì.", "Mi hermana menor está escribiendo caracteres en silencio."],
+  ["我喜欢在安静的办公室里工作。", "Wǒ xǐhuān zài ānjìng de bàngōngshì lǐ gōngzuò.", "Me gusta trabajar en una oficina tranquila."],
+  ["阿姨告诉弟弟，在宾馆里必须安静。", "Āyí gàosu dìdi, zài bīnguǎn lǐ bìxū ānjìng.", "La tía le dijo a mi hermano menor que en el hotel hay que estar en silencio."],
+  ["爸爸觉得坐船看水比坐飞机更安静。", "Bàba juéde zuò chuán kàn shuǐ bǐ zuò fēijī gèng ānjìng.", "Papá siente que viajar en barco mirando el agua es más tranquilo que ir en avión."],
+  ["抱歉，大家都在安静地看书，我说话太大声了。", "Bàoqiàn, dàjiā dōu zài ānjìng de kànshū, wǒ shuōhuà tài dàshēng le.", "Disculpa, todos están leyendo en silencio y yo hablé demasiado fuerte."],
+  ["哥哥昨天熬夜工作，所以今天早上我们需要安静一点，别吵他睡觉。", "Gēge zuótiān áoyè gōngzuò, suǒyǐ jīntiān zǎoshang wǒmen xūyào ānjìng yīdiǎn, bié chǎo tā shuìjiào.", "Mi hermano mayor se desveló trabajando ayer, así que hoy por la mañana tenemos que guardar un poco de silencio y no despertarlo mientras duerme."],
+  ["虽然这个城市很大，但是我认识的那个朋友住在一个非常安静的地方。", "Suīrán zhège chéngshì hěn dà, dànshì wǒ rènshi de nàge péngyou zhù zài yí gè fēicháng ānjìng de dìfang.", "Aunque esta ciudad es muy grande, ese amigo que conozco vive en un lugar muy tranquilo."],
+  ["姐姐周末喜欢一边喝热咖啡，一边吃饼干，在安静的房间里看关于爱情的书。", "Jiějie zhōumò xǐhuān yībiān hē rè kāfēi, yībiān chī bǐnggān, zài ānjìng de fángjiān lǐ kàn guānyú àiqíng de shū.", "Los fines de semana a mi hermana mayor le gusta leer libros sobre el amor en su cuarto tranquilo mientras toma café caliente y come galletas."],
+  ["不管今天的工作有多忙，我都打算晚上回家后安静地喝一杯水，然后按时睡觉。", "Bùguǎn jīntiān de gōngzuò yǒu duō máng, wǒ dōu dǎsuàn wǎnshang huíjiā hòu ānjìng de hē yī bēi shuǐ, ránhòu ànshí shuìjiào.", "Sin importar cuánto trabajo tenga hoy, pienso regresar a casa por la noche, tomar un vaso de agua tranquilamente y luego ir a dormir a tiempo."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+
+  ["想按摩。", "Xiǎng ànmó.", "Quiero un masaje."],
+  ["妈妈按摩。", "Māma ànmó.", "Mamá da masajes."],
+  ["他喜欢按摩。", "Tā xǐhuān ànmó.", "A él le gusta el masaje."],
+  ["你打算按摩吗？", "Nǐ dǎsuàn ànmó ma?", "¿Piensas darte un masaje?"],
+  ["我昨天去按摩了。", "Wǒ zuótiān qù ànmó le.", "Ayer fui a darme un masaje."],
+  ["她今天很累，想按摩。", "Tā jīntiān hěn lèi, xiǎng ànmó.", "Ella hoy está muy cansada y quiere un masaje."],
+  ["周末我们一起去按摩吧。", "Zhōumò wǒmen yīqǐ qù ànmó ba.", "El fin de semana vamos juntos a un masaje."],
+  ["哥哥晚上熬夜工作，现在需要按摩。", "Gēge wǎnshang áoyè gōngzuò, xiànzài xūyào ànmó.", "Mi hermano mayor se desveló trabajando por la noche y ahora necesita un masaje."],
+  ["阿姨说，在办公室坐太久，应该按摩。", "Āyí shuō, zài bàngōngshì zuò tài jiǔ, yīnggāi ànmó.", "La tía dice que si te sientas demasiado tiempo en la oficina, deberías darte un masaje."],
+  ["我不知道哪里的按摩便宜，但是想去看看。", "Wǒ bù zhīdào nǎlǐ de ànmó piányi, dànshì xiǎng qù kànkan.", "No sé dónde es barato el masaje, pero quiero ir a ver."],
+  ["弟弟昨天跑了太久，今天在家里请妈妈按摩。", "Dìdi zuótiān pǎo le tài jiǔ, jīntiān zài jiālǐ qǐng māma ànmó.", "Mi hermano menor corrió demasiado ayer y hoy en casa le pidió un masaje a mamá."],
+  ["他虽然觉得自己按摩很笨，但是还是帮朋友做了。", "Tā suīrán juéde zìjǐ ànmó hěn bèn, dànshì háishi bāng péngyǒu zuò le.", "Aunque él siente que es muy torpe dando masajes, de todos modos se lo hizo a su amigo."],
+  ["如果今天天气不好，我们就不去外面，在家里按摩吧。", "Rúguǒ jīntiān tiānqì bù hǎo, wǒmen jiù bù qù wàimiàn, zài jiālǐ ànmó ba.", "Si hoy hace mal tiempo, no salgamos afuera; mejor demos masajes en casa."],
+  ["姐姐昨天熬夜学习到很晚，今天早上非常累，打算去按摩。", "Jiějie zuótiān áoyè xuéxí dào hěn wǎn, jīntiān zǎoshang fēicháng lèi, dǎsuàn qù ànmó.", "Mi hermana mayor se desveló estudiando hasta muy tarde ayer, hoy por la mañana está muy cansada y planea ir a un masaje."],
+  ["不管今天的工作有多忙，我都打算先喝一杯水，再去按摩，然后早点睡觉。", "Bùguǎn jīntiān de gōngzuò yǒu duō máng, wǒ dōu dǎsuàn xiān hē yī bēi shuǐ, zài qù ànmó, ránhòu zǎodiǎn shuìjiào.", "Sin importar qué tan ocupado esté el trabajo hoy, pienso tomar primero un vaso de agua, luego ir a un masaje y después dormir temprano."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

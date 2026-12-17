@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+ 
+  ["看飞机。", "Kàn fēijī.", "Mira el avión."],
+  ["大飞机。", "Dà fēijī.", "Avión grande."],
+  ["飞机来了。", "Fēijī lái le.", "Ya llegó el avión."],
+  ["你想看飞机吗？", "Nǐ xiǎng kàn fēijī ma?", "¿Quieres ver el avión?"],
+  ["他昨天去了飞机上。", "Tā zuótiān qù le fēijī shàng.", "Él subió al avión ayer."],
+  ["爸爸明天去北京，他买好了飞机票。", "Bàba míngtiān qù Běijīng, tā mǎi hǎo le fēijīpiào.", "Papá va mañana a Pekín, ya compró el boleto de avión."],
+  ["我今天早上在飞机上看了一本很好的书。", "Wǒ jīntiān zǎoshang zài fēijī shàng kàn le yī běn hěn hǎo de shū.", "Hoy por la mañana leí un libro muy bueno en el avión."],
+  ["哥哥打算周末和朋友一起去北方看大飞机。", "Gēge dǎsuàn zhōumò hé péngyǒu yīqǐ qù běifāng kàn dà fēijī.", "Mi hermano mayor planea ir al norte con sus amigos el fin de semana para ver aviones grandes."],
+  ["因为今天天气不好，所以去北京的飞机晚点了。", "Yīnwèi jīntiān tiānqì bù hǎo, suǒyǐ qù Běijīng de fēijī wǎndiǎn le.", "Como hoy hace mal tiempo, el avión que va a Pekín se retrasó."],
+  ["阿姨在飞机上喝了一杯热咖啡，现在打算睡觉了。", "Āyí zài fēijī shàng hē le yī bēi rè kāfēi, xiànzài dǎsuàn shuìjiào le.", "La tía tomó una taza de café caliente en el avión y ahora planea dormir."],
+  ["妹妹觉得，在飞机上看下面的城市和船非常有意思。", "Mèimei juéde, zài fēijī shàng kàn xiàmiàn de chéngshì hé chuán fēicháng yǒuyìsi.", "Mi hermana menor siente que ver las ciudades y los barcos de abajo desde el avión es muy interesante."],
+  ["弟弟昨天问我，为什么这么大的飞机能飞在天上，我觉得这个问题很棒。", "Dìdi zuótiān wèn wǒ, wèishénme zhème dà de fēijī néng fēi zài tiānshàng, wǒ juéde zhège wèntí hěn bàng.", "Mi hermano menor me preguntó ayer por qué un avión tan grande puede volar en el cielo; creo que esa pregunta es excelente."],
+  ["妈妈告诉我们，去机场的时候必须早点走，不然会赶不上明天的飞机。", "Māma gàosu wǒmen, qù jīchǎng de shíhou bìxū zǎodiǎn zǒu, bùrán huì gǎnbushàng míngtiān de fēijī.", "Mamá nos dijo que cuando vayamos al aeropuerto debemos salir más temprano, de lo contrario no alcanzaremos el avión de mañana."],
+  ["虽然昨天的飞机票非常贵，但是为了按时回家和家人一起吃晚饭，我还是买了。", "Suīrán zuótiān de fēijīpiào fēicháng guì, dànshì wèile ànshí huíjiā hé jiārén yīqǐ chī wǎnfàn, wǒ háishi mǎi le.", "Aunque el boleto de avión de ayer estaba muy caro, de todos modos lo compré para volver a casa a tiempo y cenar junto con mi familia."],
+  ["不管明天早上的天气有多冷，我都保证按时起床，拿好包裹，和姐姐一起去赶去北京的飞机。", "Bùguǎn míngtiān zǎoshang de tiānqì yǒu duō lěng, wǒ dōu bǎozhèng ànshí qǐchuáng, ná hǎo bāoguǒ, hé jiějie yīqǐ qù gǎn qù Běijīng de fēijī.", "Sin importar qué tan frío esté el clima mañana por la mañana, prometo levantarme a tiempo, tomar bien los paquetes e ir con mi hermana mayor a alcanzar el avión hacia Pekín."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>

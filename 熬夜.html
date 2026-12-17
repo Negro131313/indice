@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cuadrito 1</title></head><body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+ 
+ 
+  ["别熬夜。", "Bié áoyè.", "No te desveles."],
+  ["我昨天熬夜了。", "Wǒ zuótiān áoyè le.", "Ayer me desvelé."],
+  ["他喜欢熬夜看书。", "Tā xǐhuān áoyè kànshū.", "A él le gusta desvelarse leyendo."],
+  ["你今天打算熬夜吗？", "Nǐ jīntiān dǎsuàn áoyè ma?", "¿Planeas desvelarte hoy?"],
+  ["她常常熬夜学习中文。", "Tā chángcháng áoyè xuéxí Zhōngwén.", "Ella a menudo se desvela estudiando chino."],
+  ["妈妈说熬夜对身体不好。", "Māma shuō áoyè duì shēntǐ bù hǎo.", "Mamá dice que desvelarse es malo para el cuerpo."],
+  ["我们昨天一起在办公室熬夜工作。", "Wǒmen zuótiān yīqǐ zài bàngōngshì áoyè gōngzuò.", "Ayer nos desvelamos trabajando juntos en la oficina."],
+  ["因为明天有考试，弟弟今晚必须熬夜。", "Yīnwèi míngtiān yǒu kǎoshì, dìdi jīnwǎn bìxū áoyè.", "Como mañana hay examen, mi hermano menor tiene que desvelarse esta noche."],
+  ["他昨天熬夜写字，所以今天早上非常累。", "Tā zuótiān áoyè xiězì, suǒyǐ jīntiān zǎoshang fēicháng lèi.", "Él se desveló escribiendo caracteres ayer, por eso está muy cansado hoy por la mañana."],
+  ["哥哥周末不但不睡觉，还喜欢熬夜喝咖啡。", "Gēge zhōumò bùdàn bù shuìjiào, hái xǐhuān áoyè hē kāfēi.", "El fin de semana mi hermano mayor no solo no duerme, sino que también le gusta desvelarse tomando café."],
+  ["我觉得熬夜会生病，我们应该早点去睡觉。", "Wǒ juéde áoyè huì shēngbìng, wǒmen yīnggāi zǎodiǎn qù shuìjiào.", "Creo que desvelarse hace que te enfermes, deberíamos ir a dormir más temprano."],
+  ["阿姨告诉他，经常熬夜工作对健康没有好处。", "Āyí gàosu tā, jīngcháng áoyè gōngzuò duì jiànkāng méiyǒu hǎochù.", "La tía le dijo que desvelarse trabajando seguido no tiene ningún beneficio para la salud."],
+  ["虽然这本关于爱情的书非常棒，但是你也别熬夜看。", "Suīrán zhè běn guānyú àiqíng de shū fēicháng bàng, dànshì nǐ yě bié áoyè kàn.", "Aunque este libro sobre el amor es excelente, tampoco te desveles leyéndolo."],
+  ["姐姐昨天为了准备明天的表演，在教室里熬夜到很晚。", "Jiějie zuótiān wèile zhǔnbèi míngtiān de biǎoyǎn, zài jiàoshì lǐ áoyè dào hěn wǎn.", "Ayer mi hermana mayor, para preparar la actuación de mañana, se desveló hasta muy tarde en el salón de clases."],
+  ["不管今天的工作有多忙，我都保证不再熬夜，一定按时回家睡觉。", "Bùguǎn jīntiān de gōngzuò yǒu duō máng, wǒ dōu bǎozhèng bù zài áoyè, yīdìng ànshí huíjiā shuìjiào.", "Sin importar qué tan ocupado esté el trabajo hoy, prometo no volver a desvelarme y sin duda volveré a casa a dormir a tiempo."]
+
+];
+</script>
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+const el = id => document.getElementById(id);
+let i = 0;
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh; el("py").textContent = py; el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+function avanzar(){
+  if (!el("es").className) { el("es").className = "visible"; return; }
+  i = (i + 1) % ORACIONES.length;   // después de la última vuelve a la primera
+  cargar();
+}
+document.addEventListener("click", e => { if (!e.target.closest("a")) avanzar(); });
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+cargar();
+</script>
+</body></html>
