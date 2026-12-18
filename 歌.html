@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歌</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我喜欢这首歌。", "Wǒ xǐhuān zhè shǒu gē.", "Me gusta esta canción."],
+  ["这首歌很好听。", "Zhè shǒu gē hěn hǎotīng.", "Esta canción suena muy bien."],
+  ["这首歌非常好听。", "Zhè shǒu gē fēicháng hǎotīng.", "Esta canción suena realmente bien."],
+  ["你喜欢这首歌吗？", "Nǐ xǐhuān zhè shǒu gē ma?", "¿Te gusta esta canción?"],
+  ["他喜欢这首歌。", "Tā xǐhuān zhè shǒu gē.", "A él le gusta esta canción."],
+  ["她也喜欢这首歌。", "Tā yě xǐhuān zhè shǒu gē.", "A ella también le gusta esta canción."],
+  ["我们一起听这首歌。", "Wǒmen yìqǐ tīng zhè shǒu gē.", "Escuchemos esta canción juntos."],
+  ["我想听这首歌。", "Wǒ xiǎng tīng zhè shǒu gē.", "Quiero escuchar esta canción."],
+  ["我今天听这首歌。", "Wǒ jīntiān tīng zhè shǒu gē.", "Hoy escucho esta canción."],
+  ["我昨天听了这首歌。", "Wǒ zuótiān tīng le zhè shǒu gē.", "Ayer escuché esta canción."],
+  ["明天我们听这首歌。", "Míngtiān wǒmen tīng zhè shǒu gē.", "Mañana escucharemos esta canción."],
+  ["他会唱这首歌。", "Tā huì chàng zhè shǒu gē.", "Él sabe cantar esta canción."],
+  ["她也会唱这首歌。", "Tā yě huì chàng zhè shǒu gē.", "Ella también sabe cantar esta canción."],
+  ["我觉得这首歌很好听。", "Wǒ juéde zhè shǒu gē hěn hǎotīng.", "Creo que esta canción suena muy bien."],
+  ["这首歌我很喜欢。", "Zhè shǒu gē wǒ hěn xǐhuān.", "Esta canción me gusta mucho."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

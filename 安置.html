@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安置</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我把他安置在家里。", "Wǒ bǎ tā ānzhì zài jiālǐ.", "Lo acomodo en casa."],
+  ["我把她安置在家里。", "Wǒ bǎ tā ānzhì zài jiālǐ.", "La acomodo en casa."],
+  ["他把老人安置在家里。", "Tā bǎ lǎorén ānzhì zài jiālǐ.", "Él acomoda al anciano en casa."],
+  ["她把孩子安置在学校。", "Tā bǎ háizi ānzhì zài xuéxiào.", "Ella acomoda al niño en la escuela."],
+  ["我们把朋友安置在宾馆。", "Wǒmen bǎ péngyou ānzhì zài bīnguǎn.", "Acomodamos a nuestro amigo en el hotel."],
+  ["我把阿姨安置在家里。", "Wǒ bǎ āyí ānzhì zài jiālǐ.", "Acomodo a la tía en casa."],
+  ["他把弟弟安置在学校。", "Tā bǎ dìdi ānzhì zài xuéxiào.", "Él acomoda a su hermano menor en la escuela."],
+  ["她把妹妹安置在家里。", "Tā bǎ mèimei ānzhì zài jiālǐ.", "Ella acomoda a su hermana menor en casa."],
+  ["我把妻子安置在宾馆。", "Wǒ bǎ qīzi ānzhì zài bīnguǎn.", "Acomodo a mi esposa en el hotel."],
+  ["我们把别人安置在宾馆。", "Wǒmen bǎ biérén ānzhì zài bīnguǎn.", "Acomodamos a otras personas en el hotel."],
+  ["我想把他安置在家里。", "Wǒ xiǎng bǎ tā ānzhì zài jiālǐ.", "Quiero acomodarlo en casa."],
+  ["她想把孩子安置在学校。", "Tā xiǎng bǎ háizi ānzhì zài xuéxiào.", "Ella quiere acomodar al niño en la escuela."],
+  ["今天我们把朋友安置在宾馆。", "Jīntiān wǒmen bǎ péngyou ānzhì zài bīnguǎn.", "Hoy acomodamos a nuestro amigo en el hotel."],
+  ["昨天他把老人安置在家里。", "Zuótiān tā bǎ lǎorén ānzhì zài jiālǐ.", "Ayer acomodó al anciano en casa."],
+  ["明天我把弟弟安置在学校。", "Míngtiān wǒ bǎ dìdi ānzhì zài xuéxiào.", "Mañana acomodaré a mi hermano menor en la escuela."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+</script>
+
+<script>
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

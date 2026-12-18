@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrito 摆</title>
+</head>
+<body>
+
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+
+  ["摆好。", "Bǎi hǎo.", "Colócalo bien."],
+
+  ["摆菜。", "Bǎi cài.", "Coloca los platos."],
+
+  ["摆在这。", "Bǎi zài zhè.", "Colócalo aquí."],
+
+  ["我来摆。", "Wǒ lái bǎi.", "Yo lo coloco."],
+
+  ["把菜摆好。", "Bǎ cài bǎi hǎo.", "Coloca bien los platos."],
+
+  ["她喜欢摆花。", "Tā xǐhuān bǎi huā.", "A ella le gusta colocar flores."],
+
+  ["我们一起摆桌子。", "Wǒmen yìqǐ bǎi zhuōzi.", "Colocamos juntos la mesa."],
+
+  ["妈妈在家摆菜。", "Māma zài jiā bǎi cài.", "Mamá coloca los platos en casa."],
+
+  ["今天我想把书摆好。", "Jīntiān wǒ xiǎng bǎ shū bǎi hǎo.", "Hoy quiero colocar bien los libros."],
+
+  ["她把咖啡和茶摆在一起。", "Tā bǎ kāfēi hé chá bǎi zài yìqǐ.", "Ella coloca el café y el té juntos."],
+
+  ["朋友来了，我们先把菜摆好。", "Péngyǒu lái le, wǒmen xiān bǎ cài bǎi hǎo.", "Llegaron los amigos, primero coloquemos bien los platos."],
+
+  ["昨天我在家摆了很多书，但是没有摆好。", "Zuótiān wǒ zài jiā bǎi le hěn duō shū, dànshì méiyǒu bǎi hǎo.", "Ayer coloqué muchos libros en casa, pero no los acomodé bien."],
+
+  ["妈妈说，吃饭以前要把桌子和菜摆好。", "Māma shuō, chīfàn yǐqián yào bǎ zhuōzi hé cài bǎi hǎo.", "Mamá dice que antes de comer hay que preparar bien la mesa y colocar los platos."],
+
+  ["周末我们打算请朋友来家里，一起摆桌子和准备晚饭。", "Zhōumò wǒmen dǎsuàn qǐng péngyǒu lái jiālǐ, yìqǐ bǎi zhuōzi hé zhǔnbèi wǎnfàn.", "El fin de semana pensamos invitar amigos a casa para preparar juntos la mesa y la cena."],
+
+  ["我觉得摆东西也需要办法，如果书和菜都摆得很好，家里看起来就非常舒服。", "Wǒ juéde bǎi dōngxi yě xūyào bànfǎ, rúguǒ shū hé cài dōu bǎi de hěn hǎo, jiālǐ kàn qǐlái jiù fēicháng shūfu.", "Creo que acomodar las cosas también requiere método; si los libros y los platos están bien colocados, la casa se ve mucho más agradable."]
+
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+
+const el = id => document.getElementById(id);
+let i = 0;
+
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh;
+  el("py").textContent = py;
+  el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+
+function avanzar(){
+  if (!el("es").className) {
+    el("es").className = "visible";
+    return;
+  }
+  i = (i + 1) % ORACIONES.length;
+  cargar();
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("a")) avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+
+cargar();
+</script>
+
+</body>
+</html>

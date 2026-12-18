@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抱 - Oraciones</title>
+</head>
+
+<script>
+const ORACIONES = [
+  ["抱我。", "Bào wǒ.", "Abrázame."],
+  ["抱他。", "Bào tā.", "Abrázalo."],
+  ["我抱你。", "Wǒ bào nǐ.", "Te abrazo."],
+  ["她抱猫。", "Tā bào māo.", "Ella sostiene al gato en brazos."],
+  ["妈妈抱孩子。", "Māma bào háizi.", "Mamá carga al niño en brazos."],
+  ["爸爸抱着猫。", "Bàba bàozhe māo.", "Papá tiene al gato en brazos."],
+  ["我想抱你。", "Wǒ xiǎng bào nǐ.", "Quiero abrazarte."],
+  ["她很喜欢抱猫。", "Tā hěn xǐhuān bào māo.", "A ella le gusta mucho abrazar gatos."],
+  ["朋友见面的时候会抱。", "Péngyou jiànmiàn de shíhou huì bào.", "Los amigos se abrazan cuando se encuentran."],
+  ["妈妈每天都抱孩子。", "Māma měitiān dōu bào háizi.", "Mamá abraza al niño todos los días."],
+  ["我很久没抱姐姐了。", "Wǒ hěn jiǔ méi bào jiějie le.", "Hace mucho que no abrazo a mi hermana mayor."],
+  ["她看见朋友来了，就高兴地抱了他。", "Tā kànjiàn péngyou lái le, jiù gāoxìng de bào le tā.", "Cuando vio que había llegado su amigo, lo abrazó con alegría."],
+  ["爸爸下班回家以后，孩子马上跑过来抱他。", "Bàba xiàbān huí jiā yǐhòu, háizi mǎshàng pǎo guòlái bào tā.", "Cuando papá vuelve del trabajo, el niño corre inmediatamente a abrazarlo."],
+  ["她很爱护家里的猫，每天都会抱着它一起睡觉。", "Tā hěn àihù jiālǐ de māo, měitiān dōu huì bàozhe tā yìqǐ shuìjiào.", "Ella cuida mucho al gato de casa y todos los días duerme abrazándolo."],
+  ["昨天我去朋友家，他很高兴地出来抱我，还请我一起喝咖啡、听歌。", "Zuótiān wǒ qù péngyou jiā, tā hěn gāoxìng de chūlái bào wǒ, hái qǐng wǒ yìqǐ hē kāfēi, tīng gē.", "Ayer fui a casa de un amigo; salió muy contento a abrazarme y además me invitó a tomar café y escuchar música juntos."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</html>

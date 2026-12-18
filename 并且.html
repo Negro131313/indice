@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>并且</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我喜欢茶，并且喜欢咖啡。", "Wǒ xǐhuān chá, bìngqiě xǐhuān kāfēi.", "Me gusta el té y además me gusta el café."],
+  ["他会写字，并且会读书。", "Tā huì xiězì, bìngqiě huì dúshū.", "Él sabe escribir y además sabe leer."],
+  ["她喜欢汉字，并且喜欢中文。", "Tā xǐhuān Hànzì, bìngqiě xǐhuān Zhōngwén.", "A ella le gustan los caracteres chinos y además le gusta el chino."],
+  ["我想喝茶，并且想喝咖啡。", "Wǒ xiǎng hē chá, bìngqiě xiǎng hē kāfēi.", "Quiero tomar té y además quiero tomar café."],
+  ["他喜欢做饭，并且喜欢吃饭。", "Tā xǐhuān zuòfàn, bìngqiě xǐhuān chīfàn.", "A él le gusta cocinar y además le gusta comer."],
+  ["她会唱歌，并且会跳舞。", "Tā huì chànggē, bìngqiě huì tiàowǔ.", "Ella sabe cantar y además sabe bailar."],
+  ["今天天气很好，并且我很快乐。", "Jīntiān tiānqì hěn hǎo, bìngqiě wǒ hěn kuàilè.", "Hoy hace muy buen tiempo y además estoy muy feliz."],
+  ["我认识他，并且认识她。", "Wǒ rènshi tā, bìngqiě rènshi tā.", "Lo conozco a él y además la conozco a ella."],
+  ["我今天很忙，并且他也很忙。", "Wǒ jīntiān hěn máng, bìngqiě tā yě hěn máng.", "Hoy estoy muy ocupado y además él también está muy ocupado."],
+  ["他昨天很累，并且今天也很累。", "Tā zuótiān hěn lèi, bìngqiě jīntiān yě hěn lèi.", "Ayer estaba muy cansado y además hoy también está muy cansado."],
+  ["我喜欢安静，并且喜欢看书。", "Wǒ xǐhuān ānjìng, bìngqiě xǐhuān kànshū.", "Me gusta la tranquilidad y además me gusta leer."],
+  ["她在家，并且他也在家。", "Tā zài jiā, bìngqiě tā yě zài jiā.", "Ella está en casa y además él también está en casa."],
+  ["这个菜很贵，并且那个菜也很贵。", "Zhège cài hěn guì, bìngqiě nàge cài yě hěn guì.", "Este plato es caro y además aquel plato también es caro."],
+  ["我打算周末做饭，并且听歌。", "Wǒ dǎsuàn zhōumò zuòfàn, bìngqiě tīng gē.", "Planeo cocinar el fin de semana y además escuchar música."],
+  ["我喜欢学中文，并且想认识中国朋友。", "Wǒ xǐhuān xué Zhōngwén, bìngqiě xiǎng rènshi Zhōngguó péngyou.", "Me gusta estudiar chino y además quiero conocer amigos chinos."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+</script>
+
+<script>
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

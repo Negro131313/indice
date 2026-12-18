@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrito 半</title>
+</head>
+<body>
+
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+
+  ["半天。", "Bàntiān.", "Medio día."],
+
+  ["两点半。", "Liǎng diǎn bàn.", "Las dos y media."],
+
+  ["我学了半天。", "Wǒ xué le bàntiān.", "Estudié durante medio día."],
+
+  ["我吃了一半。", "Wǒ chī le yí bàn.", "Comí la mitad."],
+
+  ["今天两点半。", "Jīntiān liǎng diǎn bàn.", "Hoy son las dos y media."],
+
+  ["我今天学了半天中文。", "Wǒ jīntiān xué le bàntiān Zhōngwén.", "Hoy estudié chino durante medio día."],
+
+  ["她昨天在家睡了半天。", "Tā zuótiān zài jiā shuì le bàntiān.", "Ayer ella durmió medio día en casa."],
+
+  ["周末我打算学半天中文。", "Zhōumò wǒ dǎsuàn xué bàntiān Zhōngwén.", "El fin de semana pienso estudiar chino durante medio día."],
+
+  ["今天两点半，我们一起去学校。", "Jīntiān liǎng diǎn bàn, wǒmen yìqǐ qù xuéxiào.", "Hoy a las dos y media iremos juntos a la escuela."],
+
+  ["昨天我和朋友在家做饭，忙了半天。", "Zuótiān wǒ hé péngyǒu zài jiā zuòfàn, máng le bàntiān.", "Ayer cociné en casa con un amigo y estuvimos ocupados durante medio día."],
+
+  ["她觉得今天的天气很好，打算出去走半天。", "Tā juéde jīntiān de tiānqì hěn hǎo, dǎsuàn chūqù zǒu bàntiān.", "Ella cree que hoy hace muy buen tiempo y piensa salir a caminar durante medio día."],
+
+  ["周末我们打算在家看书，学半天中文。", "Zhōumò wǒmen dǎsuàn zài jiā kànshū, xué bàntiān Zhōngwén.", "El fin de semana pensamos quedarnos en casa leyendo y estudiar chino durante medio día."],
+
+  ["我昨天两点半回家，在家看书看了半天。", "Wǒ zuótiān liǎng diǎn bàn huí jiā, zài jiā kànshū kàn le bàntiān.", "Ayer regresé a casa a las dos y media y estuve leyendo durante medio día."],
+
+  ["她和朋友打算周末去学校，学半天中文，再一起回家。", "Tā hé péngyǒu dǎsuàn zhōumò qù xuéxiào, xué bàntiān Zhōngwén, zài yìqǐ huí jiā.", "Ella y su amiga piensan ir a la escuela el fin de semana, estudiar chino durante medio día y después regresar juntas a casa."],
+
+  ["我觉得学习中文很快乐，周末打算和朋友一起去学校，学半天中文，晚上回家一起做饭。", "Wǒ juéde xuéxí Zhōngwén hěn kuàilè, zhōumò dǎsuàn hé péngyǒu yìqǐ qù xuéxiào, xué bàntiān Zhōngwén, wǎnshang huí jiā yìqǐ zuòfàn.", "Creo que aprender chino es muy divertido. El fin de semana pienso ir a la escuela con un amigo, estudiar chino durante medio día y regresar a casa por la noche para cocinar juntos."]
+
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+
+const el = id => document.getElementById(id);
+let i = 0;
+
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh;
+  el("py").textContent = py;
+  el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+
+function avanzar(){
+  if (!el("es").className) {
+    el("es").className = "visible";
+    return;
+  }
+  i = (i + 1) % ORACIONES.length;
+  cargar();
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("a")) avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+
+cargar();
+</script>
+
+</body>
+</html>

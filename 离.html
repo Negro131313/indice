@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>离</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我家离学校近。", "Wǒ jiā lí xuéxiào jìn.", "Mi casa está cerca de la escuela."],
+  ["他家离我家很近。", "Tā jiā lí wǒ jiā hěn jìn.", "Su casa está muy cerca de la mía."],
+  ["学校离我家很近。", "Xuéxiào lí wǒ jiā hěn jìn.", "La escuela está muy cerca de mi casa."],
+  ["宾馆离地铁站很近。", "Bīnguǎn lí dìtiězhàn hěn jìn.", "El hotel está muy cerca de la estación de metro."],
+  ["咖啡馆离我家很近。", "Kāfēiguǎn lí wǒ jiā hěn jìn.", "La cafetería está muy cerca de mi casa."],
+  ["我家离城市很近。", "Wǒ jiā lí chéngshì hěn jìn.", "Mi casa está muy cerca de la ciudad."],
+  ["我想离开。", "Wǒ xiǎng líkāi.", "Quiero marcharme."],
+  ["我想离开家。", "Wǒ xiǎng líkāi jiā.", "Quiero salir de casa."],
+  ["他想离开家。", "Tā xiǎng líkāi jiā.", "Él quiere salir de casa."],
+  ["她今天离开学校。", "Tā jīntiān líkāi xuéxiào.", "Ella se marcha hoy de la escuela."],
+  ["我们明天离开。", "Wǒmen míngtiān líkāi.", "Nos marchamos mañana."],
+  ["他昨天离开了。", "Tā zuótiān líkāi le.", "Él se marchó ayer."],
+  ["我不想离开家。", "Wǒ bù xiǎng líkāi jiā.", "No quiero salir de casa."],
+  ["请离开这里。", "Qǐng líkāi zhèlǐ.", "Por favor, márchese de aquí."],
+  ["今天我离开家，去学校。", "Jīntiān wǒ líkāi jiā, qù xuéxiào.", "Hoy salgo de casa y voy a la escuela."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+</script>
+
+<script>
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爱情</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["爱情很重要。", "Àiqíng hěn zhòngyào.", "El amor es muy importante."],
+  ["我喜欢爱情。", "Wǒ xǐhuān àiqíng.", "Me gusta el amor."],
+  ["爱情很美。", "Àiqíng hěn měi.", "El amor es muy hermoso."],
+  ["爱情可以给人快乐。", "Àiqíng kěyǐ gěi rén kuàilè.", "El amor puede dar felicidad a las personas."],
+  ["爱情需要时间。", "Àiqíng xūyào shíjiān.", "El amor necesita tiempo."],
+  ["我觉得爱情很好。", "Wǒ juéde àiqíng hěn hǎo.", "Creo que el amor es algo muy bueno."],
+  ["他相信爱情。", "Tā xiāngxìn àiqíng.", "Él cree en el amor."],
+  ["她相信爱情。", "Tā xiāngxìn àiqíng.", "Ella cree en el amor."],
+  ["你相信爱情吗？", "Nǐ xiāngxìn àiqíng ma?", "¿Crees en el amor?"],
+  ["爱情不是比赛。", "Àiqíng bú shì bǐsài.", "El amor no es una competencia."],
+  ["爱情可以很简单。", "Àiqíng kěyǐ hěn jiǎndān.", "El amor puede ser muy sencillo."],
+  ["爱情也需要安全。", "Àiqíng yě xūyào ānquán.", "El amor también necesita seguridad."],
+  ["我希望爱情很美好。", "Wǒ xīwàng àiqíng hěn měihǎo.", "Espero que el amor sea hermoso."],
+  ["爱情让人快乐。", "Àiqíng ràng rén kuàilè.", "El amor hace felices a las personas."],
+  ["爱情和爱心不一样。", "Àiqíng hé àixīn bù yíyàng.", "El amor romántico y la compasión no son lo mismo."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

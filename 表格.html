@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表格</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["请写表格。", "Qǐng xiě biǎogé.", "Por favor, llena el formulario."],
+  ["我会写表格。", "Wǒ huì xiě biǎogé.", "Sé llenar formularios."],
+  ["他会写表格。", "Tā huì xiě biǎogé.", "Él sabe llenar formularios."],
+  ["她今天写表格。", "Tā jīntiān xiě biǎogé.", "Ella llena formularios hoy."],
+  ["我今天写表格。", "Wǒ jīntiān xiě biǎogé.", "Hoy lleno un formulario."],
+  ["你会写表格吗？", "Nǐ huì xiě biǎogé ma?", "¿Sabes llenar formularios?"],
+  ["请看表格。", "Qǐng kàn biǎogé.", "Por favor, mira el formulario."],
+  ["我看了表格。", "Wǒ kàn le biǎogé.", "Ya revisé el formulario."],
+  ["表格在办公室。", "Biǎogé zài bàngōngshì.", "El formulario está en la oficina."],
+  ["表格在这里。", "Biǎogé zài zhèlǐ.", "El formulario está aquí."],
+  ["表格里有名字。", "Biǎogé lǐ yǒu míngzi.", "Hay nombres en el formulario."],
+  ["表格里没有名字。", "Biǎogé lǐ méiyǒu míngzi.", "No hay nombres en el formulario."],
+  ["表格里有问题。", "Biǎogé lǐ yǒu wèntí.", "Hay un problema en el formulario."],
+  ["请把名字写在表格里。", "Qǐng bǎ míngzi xiě zài biǎogé lǐ.", "Por favor, escribe el nombre en el formulario."],
+  ["表格可以表示变化。", "Biǎogé kěyǐ biǎoshì biànhuà.", "Un formulario puede mostrar cambios."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

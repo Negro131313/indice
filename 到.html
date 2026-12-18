@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>到</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我今天到家。", "Wǒ jīntiān dào jiā.", "Hoy llego a casa."],
+  ["你几点到？", "Nǐ jǐ diǎn dào?", "¿A qué hora llegas?"],
+  ["他昨天到家了。", "Tā zuótiān dào jiā le.", "Él llegó a casa ayer."],
+  ["她明天到学校。", "Tā míngtiān dào xuéxiào.", "Ella llegará a la escuela mañana."],
+  ["我们今天到学校。", "Wǒmen jīntiān dào xuéxiào.", "Hoy llegamos a la escuela."],
+  ["你什么时候到？", "Nǐ shénme shíhou dào?", "¿Cuándo llegas?"],
+  ["我八点到。", "Wǒ bā diǎn dào.", "Llego a las ocho."],
+  ["他九点到家。", "Tā jiǔ diǎn dào jiā.", "Él llega a casa a las nueve."],
+  ["我们几点到北京？", "Wǒmen jǐ diǎn dào Běijīng?", "¿A qué hora llegamos a Pekín?"],
+  ["你到哪儿？", "Nǐ dào nǎr?", "¿A dónde llegas?"],
+  ["我到这里。", "Wǒ dào zhèlǐ.", "Llego aquí."],
+  ["我们到咖啡馆喝咖啡。", "Wǒmen dào kāfēiguǎn hē kāfēi.", "Vamos a la cafetería a tomar café."],
+  ["你到学校了吗？", "Nǐ dào xuéxiào le ma?", "¿Ya llegaste a la escuela?"],
+  ["他到宾馆了。", "Tā dào bīnguǎn le.", "Él llegó al hotel."],
+  ["朋友今天到我家。", "Péngyou jīntiān dào wǒ jiā.", "Un amigo llega hoy a mi casa."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

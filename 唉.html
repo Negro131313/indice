@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唉 - Oraciones</title>
+</head>
+
+<script>
+const ORACIONES = [
+  ["唉！", "Āi!", "¡Ay!"],
+  ["唉，累了。", "Āi, lèi le.", "Ay, estoy cansado."],
+  ["唉，真忙。", "Āi, zhēn máng.", "Ay, qué ocupado estoy."],
+  ["唉，没时间。", "Āi, méi shíjiān.", "Ay, no hay tiempo."],
+  ["唉，今天很忙。", "Āi, jīntiān hěn máng.", "Ay, hoy estoy muy ocupado."],
+  ["唉，他没来。", "Āi, tā méi lái.", "Ay, él no vino."],
+  ["唉，我不喜欢这个。", "Āi, wǒ bù xǐhuān zhège.", "Ay, no me gusta esto."],
+  ["唉，今天的天气不好。", "Āi, jīntiān de tiānqì bù hǎo.", "Ay, el clima de hoy está mal."],
+  ["唉，我昨天睡觉太晚了。", "Āi, wǒ zuótiān shuìjiào tài wǎn le.", "Ay, ayer me fui a dormir demasiado tarde."],
+  ["唉，周末也要工作。", "Āi, zhōumò yě yào gōngzuò.", "Ay, también tengo que trabajar el fin de semana."],
+  ["唉，我想去，但是今天没时间。", "Āi, wǒ xiǎng qù, dànshì jīntiān méi shíjiān.", "Ay, quiero ir, pero hoy no tengo tiempo."],
+  ["唉，他昨天打算来，但是太忙了。", "Āi, tā zuótiān dǎsuàn lái, dànshì tài máng le.", "Ay, ayer él pensaba venir, pero estaba demasiado ocupado."],
+  ["唉，我今天起得很早，但是现在还是很累。", "Āi, wǒ jīntiān qǐ de hěn zǎo, dànshì xiànzài háishi hěn lèi.", "Ay, hoy me levanté muy temprano, pero todavía estoy muy cansado."],
+  ["唉，我们打算一起去，但是朋友今天没时间，所以只能明天去。", "Āi, wǒmen dǎsuàn yìqǐ qù, dànshì péngyou jīntiān méi shíjiān, suǒyǐ zhǐ néng míngtiān qù.", "Ay, pensábamos ir juntos, pero nuestro amigo hoy no tiene tiempo, así que solo podemos ir mañana."],
+  ["唉，我本来想在家做饭，也想听歌，但是今天工作太忙了，回家以后只想睡觉。", "Āi, wǒ běnlái xiǎng zài jiā zuòfàn, yě xiǎng tīng gē, dànshì jīntiān gōngzuò tài máng le, huí jiā yǐhòu zhǐ xiǎng shuìjiào.", "Ay, originalmente quería cocinar en casa y escuchar música, pero hoy tuve demasiado trabajo y, después de volver a casa, solo quiero dormir."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</html>

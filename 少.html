@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>少</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+  ["我有很少时间。", "Wǒ yǒu hěn shǎo shíjiān.", "Tengo muy poco tiempo."],
+  ["今天人很少。", "Jīntiān rén hěn shǎo.", "Hoy hay muy poca gente."],
+  ["这里人很少。", "Zhèlǐ rén hěn shǎo.", "Aquí hay muy poca gente."],
+  ["他吃得很少。", "Tā chī de hěn shǎo.", "Él come muy poco."],
+  ["她喝水很少。", "Tā hē shuǐ hěn shǎo.", "Ella bebe muy poca agua."],
+  ["我很少喝咖啡。", "Wǒ hěn shǎo hē kāfēi.", "Rara vez tomo café."],
+  ["他很少唱歌。", "Tā hěn shǎo chànggē.", "Él rara vez canta."],
+  ["她很少看书。", "Tā hěn shǎo kàn shū.", "Ella rara vez lee libros."],
+  ["我很少去学校。", "Wǒ hěn shǎo qù xuéxiào.", "Rara vez voy a la escuela."],
+  ["周末我很少工作。", "Zhōumò wǒ hěn shǎo gōngzuò.", "Rara vez trabajo los fines de semana."],
+  ["他很少给我打电话。", "Tā hěn shǎo gěi wǒ dǎ diànhuà.", "Él rara vez me llama."],
+  ["我很少买衣服。", "Wǒ hěn shǎo mǎi yīfu.", "Rara vez compro ropa."],
+  ["今天的菜很少。", "Jīntiān de cài hěn shǎo.", "Hoy hay muy poca comida."],
+  ["这里的水很少。", "Zhèlǐ de shuǐ hěn shǎo.", "Aquí hay muy poca agua."],
+  ["我觉得他的话很少。", "Wǒ juéde tā de huà hěn shǎo.", "Creo que él habla muy poco."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

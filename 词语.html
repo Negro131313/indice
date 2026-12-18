@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrito 词语</title>
+</head>
+<body>
+
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+
+  ["词语。", "Cíyǔ.", "Palabras o expresiones."],
+
+  ["学习词语。", "Xuéxí cíyǔ.", "Estudiar vocabulario."],
+
+  ["我学词语。", "Wǒ xué cíyǔ.", "Yo estudio vocabulario."],
+
+  ["这个词语很好。", "Zhège cíyǔ hěn hǎo.", "Esta palabra está muy bien."],
+
+  ["我喜欢这个词语。", "Wǒ xǐhuān zhège cíyǔ.", "Me gusta esta palabra."],
+
+  ["这个词语是什么意思？", "Zhège cíyǔ shì shénme yìsi?", "¿Qué significa esta palabra?"],
+
+  ["我不知道这个词语。", "Wǒ bù zhīdào zhège cíyǔ.", "No conozco esta palabra."],
+
+  ["请问，这个词语怎么说？", "Qǐngwèn, zhège cíyǔ zěnme shuō?", "Disculpa, ¿cómo se dice esta palabra?"],
+
+  ["我每天学习新的词语。", "Wǒ měitiān xuéxí xīn de cíyǔ.", "Todos los días estudio palabras nuevas."],
+
+  ["昨天我学了很多中文词语。", "Zuótiān wǒ xué le hěn duō Zhōngwén cíyǔ.", "Ayer estudié muchas palabras chinas."],
+
+  ["这个词语和那个词语不一样。", "Zhège cíyǔ hé nàge cíyǔ bù yíyàng.", "Esta palabra y aquella palabra no son iguales."],
+
+  ["我觉得学习新的词语非常有意思。", "Wǒ juéde xuéxí xīn de cíyǔ fēicháng yǒu yìsi.", "Creo que estudiar palabras nuevas es muy interesante."],
+
+  ["如果我不懂一个词语，我就问朋友。", "Rúguǒ wǒ bù dǒng yí ge cíyǔ, wǒ jiù wèn péngyǒu.", "Si no entiendo una palabra, le pregunto a un amigo."],
+
+  ["我喜欢认识新的词语，也喜欢知道它们是什么意思。", "Wǒ xǐhuān rènshi xīn de cíyǔ, yě xǐhuān zhīdào tāmen shì shénme yìsi.", "Me gusta conocer palabras nuevas y también saber qué significan."],
+
+  ["学习中文的时候，我每天都会写新的词语，听朋友说话，也会问老师这些词语有什么变化。", "Xuéxí Zhōngwén de shíhou, wǒ měitiān dōu huì xiě xīn de cíyǔ, tīng péngyǒu shuōhuà, yě huì wèn lǎoshī zhèxiē cíyǔ yǒu shénme biànhuà.", "Cuando estudio chino, todos los días escribo palabras nuevas, escucho hablar a mis amigos y también pregunto al profesor qué cambios tienen esas palabras."]
+
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+
+const el = id => document.getElementById(id);
+let i = 0;
+
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh;
+  el("py").textContent = py;
+  el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+
+function avanzar(){
+  if (!el("es").className) {
+    el("es").className = "visible";
+    return;
+  }
+  i = (i + 1) % ORACIONES.length;
+  cargar();
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("a")) avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+
+cargar();
+</script>
+
+</body>
+</html>

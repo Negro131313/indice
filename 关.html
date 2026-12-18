@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadrito 关</title>
+</head>
+<body>
+
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+
+  ["关门。", "Guān mén.", "Cierra la puerta."],
+
+  ["关门吗？", "Guān mén ma?", "¿Cierras la puerta?"],
+
+  ["请关门。", "Qǐng guān mén.", "Por favor, cierra la puerta."],
+
+  ["我关门。", "Wǒ guān mén.", "Yo cierro la puerta."],
+
+  ["他关门了。", "Tā guān mén le.", "Él cerró la puerta."],
+
+  ["今天别关门。", "Jīntiān bié guān mén.", "Hoy no cierres la puerta."],
+
+  ["她在家关门。", "Tā zài jiā guān mén.", "Ella cierra la puerta en casa."],
+
+  ["我昨天忘了关门。", "Wǒ zuótiān wàng le guān mén.", "Ayer olvidé cerrar la puerta."],
+
+  ["晚上回家以后，我先关门。", "Wǎnshang huí jiā yǐhòu, wǒ xiān guān mén.", "Después de regresar a casa por la noche, primero cierro la puerta."],
+
+  ["天气很冷，请关门。", "Tiānqì hěn lěng, qǐng guān mén.", "Hace mucho frío, por favor cierra la puerta."],
+
+  ["我觉得晚上睡觉以前应该关门。", "Wǒ juéde wǎnshang shuìjiào yǐqián yīnggāi guān mén.", "Creo que por la noche debería cerrar la puerta antes de dormir."],
+
+  ["昨天我和朋友一起回家，但是忘了关门。", "Zuótiān wǒ hé péngyǒu yìqǐ huí jiā, dànshì wàng le guān mén.", "Ayer regresé a casa con un amigo, pero olvidé cerrar la puerta."],
+
+  ["妈妈说，晚上出去以前一定要关门。", "Māma shuō, wǎnshang chūqù yǐqián yídìng yào guān mén.", "Mamá dice que por la noche hay que cerrar la puerta antes de salir."],
+
+  ["今天我在家做饭的时候，朋友来了，我没有关门。", "Jīntiān wǒ zài jiā zuòfàn de shíhou, péngyǒu lái le, wǒ méiyǒu guān mén.", "Hoy, cuando estaba cocinando en casa, llegó un amigo y no cerré la puerta."],
+
+  ["我觉得保护家很重要，所以每天晚上睡觉以前，我都会检查门有没有关好。", "Wǒ juéde bǎohù jiā hěn zhòngyào, suǒyǐ měitiān wǎnshang shuìjiào yǐqián, wǒ dōu huì jiǎnchá mén yǒu méiyǒu guān hǎo.", "Creo que proteger el hogar es muy importante, por eso todas las noches, antes de dormir, compruebo si la puerta está bien cerrada."]
+
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>`);
+
+document.body.innerHTML = '<div id="marco"><div id="zh" lang="zh"></div><div id="py"></div><div id="es"></div></div><p id="n"></p><a href="cuadritos.html">Volver a los cuadritos</a>';
+
+const el = id => document.getElementById(id);
+let i = 0;
+
+function cargar(){
+  const [zh, py, es] = ORACIONES[i];
+  el("es").className = "";
+  el("zh").textContent = zh;
+  el("py").textContent = py;
+  el("es").textContent = es;
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+}
+
+function avanzar(){
+  if (!el("es").className) {
+    el("es").className = "visible";
+    return;
+  }
+  i = (i + 1) % ORACIONES.length;
+  cargar();
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("a")) avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space") return;
+  e.preventDefault();
+  if (!e.repeat) avanzar();
+});
+
+cargar();
+</script>
+
+</body>
+</html>
