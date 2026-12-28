@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+
+  ["热。", "Rè.", "Calor."],
+  ["天气热。", "Tiānqì rè.", "Hace calor."],
+  ["今天天气热。", "Jīntiān tiānqì rè.", "Hoy hace calor."],
+  ["今天天气很热。", "Jīntiān tiānqì hěn rè.", "Hoy hace mucho calor."],
+  ["今天天气非常热。", "Jīntiān tiānqì fēicháng rè.", "Hoy hace muchísimo calor."],
+  ["今天天气非常热了。", "Jīntiān tiānqì fēicháng rè le.", "Hoy ya hace muchísimo calor."],
+  ["今天天气非常热我想喝水。", "Jīntiān tiānqì fēicháng rè wǒ xiǎng hē shuǐ.", "Hoy hace muchísimo calor; quiero beber agua."],
+  ["今天天气非常热我想在家喝水。", "Jīntiān tiānqì fēicháng rè wǒ xiǎng zài jiā hē shuǐ.", "Hoy hace muchísimo calor; quiero beber agua en casa."],
+  ["今天天气非常热我想在家喝一杯水。", "Jīntiān tiānqì fēicháng rè wǒ xiǎng zài jiā hē yì bēi shuǐ.", "Hoy hace muchísimo calor; quiero beber un vaso de agua en casa."],
+  ["今天天气非常热我想和朋友在家喝水。", "Jīntiān tiānqì fēicháng rè wǒ xiǎng hé péngyou zài jiā hē shuǐ.", "Hoy hace muchísimo calor; quiero beber agua en casa con amigos."],
+  ["今天天气非常热我想和朋友在家喝一杯水。", "Jīntiān tiānqì fēicháng rè wǒ xiǎng hé péngyou zài jiā hē yì bēi shuǐ.", "Hoy hace muchísimo calor; quiero beber un vaso de agua en casa con amigos."],
+  ["今天天气非常热我也很想和朋友在家喝一杯水。", "Jīntiān tiānqì fēicháng rè wǒ yě hěn xiǎng hé péngyou zài jiā hē yì bēi shuǐ.", "Hoy hace muchísimo calor; yo también tengo muchas ganas de beber un vaso de agua en casa con amigos."],
+  ["今天天气非常热我也很想和朋友在家喝一杯咖啡。", "Jīntiān tiānqì fēicháng rè wǒ yě hěn xiǎng hé péngyou zài jiā hē yì bēi kāfēi.", "Hoy hace muchísimo calor; yo también tengo muchas ganas de beber un vaso de café en casa con amigos."],
+  ["今天天气非常热我也很想和朋友在家喝一杯咖啡吃鸡蛋。", "Jīntiān tiānqì fēicháng rè wǒ yě hěn xiǎng hé péngyou zài jiā hē yì bēi kāfēi chī jīdàn.", "Hoy hace muchísimo calor; yo también tengo muchas ganas de beber un vaso de café y comer huevos en casa con amigos."],
+  ["今天天气非常热我也很想和朋友在家喝一杯咖啡吃鸡蛋和菜。", "Jīntiān tiānqì fēicháng rè wǒ yě hěn xiǎng hé péngyou zài jiā hē yì bēi kāfēi chī jīdàn hé cài.", "Hoy hace muchísimo calor; yo también tengo muchas ganas de beber un vaso de café y comer huevos y verduras en casa con amigos."]
+]
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

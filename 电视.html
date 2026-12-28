@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电视</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+[
+  ["电视。", "Diànshì.", "Televisión."],
+  ["看电视。", "Kàn diànshì.", "Ver la televisión."],
+  ["我看电视。", "Wǒ kàn diànshì.", "Yo veo la televisión."],
+  ["今天看电视。", "Jīntiān kàn diànshì.", "Hoy veo la televisión."],
+  ["今天我看电视。", "Jīntiān wǒ kàn diànshì.", "Hoy yo veo la televisión."],
+  ["我想在家看电视。", "Wǒ xiǎng zài jiā kàn diànshì.", "Quiero ver la televisión en casa."],
+  ["今天我在家看电视。", "Jīntiān wǒ zài jiā kàn diànshì.", "Hoy veo la televisión en casa."],
+  ["今天我想在家看电视。", "Jīntiān wǒ xiǎng zài jiā kàn diànshì.", "Hoy quiero ver la televisión en casa."],
+  ["今天我很想在家看电视。", "Jīntiān wǒ hěn xiǎng zài jiā kàn diànshì.", "Hoy tengo muchas ganas de ver la televisión en casa."],
+  ["今天我和朋友在家看电视。", "Jīntiān wǒ hé péngyou zài jiā kàn diànshì.", "Hoy veo la televisión en casa con amigos."],
+  ["周末我想和朋友在家看电视。", "Zhōumò wǒ xiǎng hé péngyou zài jiā kàn diànshì.", "El fin de semana quiero ver la televisión en casa con amigos."],
+  ["今天我很想和朋友在家看电视。", "Jīntiān wǒ hěn xiǎng hé péngyou zài jiā kàn diànshì.", "Hoy tengo muchas ganas de ver la televisión en casa con amigos."],
+  ["今天我也很想和朋友在家看电视。", "Jīntiān wǒ yě hěn xiǎng hé péngyou zài jiā kàn diànshì.", "Hoy también tengo muchas ganas de ver la televisión en casa con amigos."]
+]
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

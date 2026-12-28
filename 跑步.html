@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑步</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["我跑步。", "Wǒ pǎobù.", "Corro."],
+["他喜欢跑步。", "Tā xǐhuān pǎobù.", "A él le gusta correr."],
+["我今天跑步。", "Wǒ jīntiān pǎobù.", "Hoy corro."],
+["你会跑步吗？", "Nǐ huì pǎobù ma?", "¿Sabes correr?"],
+["她不喜欢跑步。", "Tā bù xǐhuān pǎobù.", "A ella no le gusta correr."],
+["我们一起跑步吧。", "Wǒmen yìqǐ pǎobù ba.", "Corramos juntos."],
+["我每天早上跑步。", "Wǒ měitiān zǎoshang pǎobù.", "Corro todas las mañanas."],
+["他昨天在学校跑步。", "Tā zuótiān zài xuéxiào pǎobù.", "Ayer él corrió en la escuela."],
+["我朋友也喜欢跑步。", "Wǒ péngyou yě xǐhuān pǎobù.", "A mi amigo también le gusta correr."],
+["你周末打算和朋友一起跑步吗？", "Nǐ zhōumò dǎsuàn hé péngyou yìqǐ pǎobù ma?", "¿Piensas correr con tus amigos el fin de semana?"],
+["我今天很忙，但是还是想去跑步。", "Wǒ jīntiān hěn máng, dànshì háishi xiǎng qù pǎobù.", "Hoy estoy muy ocupado, pero aun así quiero ir a correr."],
+["我本来打算早上跑步，但是昨天晚上熬夜了。", "Wǒ běnlái dǎsuàn zǎoshang pǎobù, dànshì zuótiān wǎnshang áoyè le.", "Originalmente pensaba correr por la mañana, pero ayer me desvelé."],
+["她每天早上去公园跑步，然后回家吃饭。", "Tā měitiān zǎoshang qù gōngyuán pǎobù, ránhòu huí jiā chīfàn.", "Ella va a correr al parque todas las mañanas y después regresa a casa a comer."],
+["我朋友本来不喜欢跑步，但是现在每天都跑步。", "Wǒ péngyou běnlái bù xǐhuān pǎobù, dànshì xiànzài měitiān dōu pǎobù.", "A mi amigo originalmente no le gustaba correr, pero ahora corre todos los días."],
+["我们打算明天早上一起去跑步，跑步以后再去学校上课。", "Wǒmen dǎsuàn míngtiān zǎoshang yìqǐ qù pǎobù, pǎobù yǐhòu zài qù xuéxiào shàngkè.", "Pensamos ir a correr juntos mañana por la mañana y después de correr iremos a la escuela a clase."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

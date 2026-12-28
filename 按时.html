@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时候</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todos los caracteres chinos están en la lista del usuario.
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["那只猫。", "Nà zhī māo.", "Ese gato."],
+["那只猫好。", "Nà zhī māo hǎo.", "Ese gato está bien."],
+["那只猫很好。", "Nà zhī māo hěn hǎo.", "Ese gato está muy bien."],
+["那只黑猫很好。", "Nà zhī hēi māo hěn hǎo.", "Ese gato negro está muy bien."],
+["今天那只猫很好。", "Jīntiān nà zhī māo hěn hǎo.", "Hoy ese gato está muy bien."],
+["今天那只黑猫在家。", "Jīntiān nà zhī hēi māo zài jiā.", "Hoy ese gato negro está en casa."],
+["今天那只黑猫在家好。", "Jīntiān nà zhī hēi māo zài jiā hǎo.", "Hoy ese gato negro está bien en casa."],
+["今天那只黑猫在家很好。", "Jīntiān nà zhī hēi māo zài jiā hěn hǎo.", "Hoy ese gato negro está muy bien en casa."],
+["今天我和朋友看那只黑猫。", "Jīntiān wǒ hé péngyou kàn nà zhī hēi māo.", "Hoy mis amigos y yo miramos a ese gato negro."],
+["今天我和朋友在家看那只黑猫。", "Jīntiān wǒ hé péngyou zài jiā kàn nà zhī hēi māo.", "Hoy mis amigos y yo miramos a ese gato negro en casa."],
+["今天我和朋友一起在家看那只黑猫。", "Jīntiān wǒ hé péngyou yìqǐ zài jiā kàn nà zhī hēi māo.", "Hoy mis amigos y yo miramos juntos a ese gato negro en casa."],
+["今天我和朋友一起在教室看那只黑猫。", "Jīntiān wǒ hé péngyou yìqǐ zài jiàoshì kàn nà zhī hēi māo.", "Hoy mis amigos y yo miramos juntos a ese gato negro en el aula."],
+["今天我和朋友打算一起在教室看那只黑猫。", "Jīntiān wǒ hé péngyou dǎsuàn yìqǐ zài jiàoshì kàn nà zhī hēi māo.", "Hoy mis amigos y yo planeamos mirar juntos a ese gato negro en el aula."],
+["今天我和朋友打算一起在学校教室看那只黑猫。", "Jīntiān wǒ hé péngyou dǎsuàn yìqǐ zài xuéxiào jiàoshì kàn nà zhī hēi māo.", "Hoy mis amigos y yo planeamos mirar juntos a ese gato negro en el aula de la escuela."],
+["今天我和朋友打算周末一起在学校教室看那只黑猫。", "Jīntiān wǒ hé péngyou dǎsuàn zhōumò yìqǐ zài xuéxiào jiàoshì kàn nà zhī hēi māo.", "Hoy mis amigos y yo planeamos mirar juntos el fin de semana a ese gato negro en el aula de la escuela."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

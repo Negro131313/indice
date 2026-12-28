@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迟到</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+["我迟到了。", "Wǒ chídào le.", "Llegué tarde."],
+["你今天迟到了吗？", "Nǐ jīntiān chídào le ma?", "¿Llegaste tarde hoy?"],
+["他昨天迟到了。", "Tā zuótiān chídào le.", "Él llegó tarde ayer."],
+["她上课迟到了。", "Tā shàng kè chídào le.", "Ella llegó tarde a clase."],
+["我不想迟到。", "Wǒ bù xiǎng chídào.", "No quiero llegar tarde."],
+["我们不能迟到。", "Wǒmen bù néng chídào.", "No podemos llegar tarde."],
+["你为什么迟到了？", "Nǐ wèishénme chídào le?", "¿Por qué llegaste tarde?"],
+["他上班常常迟到。", "Tā shàngbān chángcháng chídào.", "Él suele llegar tarde al trabajo."],
+["今天我差点迟到。", "Jīntiān wǒ chàdiǎn chídào.", "Hoy casi llegué tarde."],
+["因为天气不好，我迟到了。", "Yīnwèi tiānqì bù hǎo, wǒ chídào le.", "Llegué tarde porque hacía mal tiempo."],
+["他保证明天不会迟到。", "Tā bǎozhèng míngtiān bú huì chídào.", "Él garantiza que mañana no llegará tarde."],
+["如果你迟到了，请给我打电话。", "Rúguǒ nǐ chídào le, qǐng gěi wǒ dǎ diànhuà.", "Si llegas tarde, por favor llámame."],
+["她因为昨天熬夜，今天上课迟到了。", "Tā yīnwèi zuótiān áoyè, jīntiān shàng kè chídào le.", "Ella llegó tarde a clase hoy porque ayer se desveló."],
+["我们按照安排的时间到学校，不能迟到。", "Wǒmen ànzhào ānpái de shíjiān dào xuéxiào, bù néng chídào.", "Debemos llegar a la escuela a la hora prevista; no podemos llegar tarde."],
+["他本来打算早点到办公室，但是因为坐车太慢，还是迟到了。", "Tā běnlái dǎsuàn zǎo diǎn dào bàngōngshì, dànshì yīnwèi zuò chē tài màn, háishi chídào le.", "Él originalmente pensaba llegar temprano a la oficina, pero como el viaje en coche fue demasiado lento, terminó llegando tarde."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

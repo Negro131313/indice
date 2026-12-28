@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打算</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+["我打算走。", "Wǒ dǎsuàn zǒu.", "Tengo pensado irme."],
+["你打算做什么？", "Nǐ dǎsuàn zuò shénme?", "¿Qué piensas hacer?"],
+["我打算买书。", "Wǒ dǎsuàn mǎi shū.", "Tengo pensado comprar libros."],
+["他打算喝咖啡。", "Tā dǎsuàn hē kāfēi.", "Él piensa tomar café."],
+["她打算去学校。", "Tā dǎsuàn qù xuéxiào.", "Ella piensa ir a la escuela."],
+["我们打算一起做饭。", "Wǒmen dǎsuàn yìqǐ zuòfàn.", "Tenemos pensado cocinar juntos."],
+["你周末打算做什么？", "Nǐ zhōumò dǎsuàn zuò shénme?", "¿Qué piensas hacer el fin de semana?"],
+["我今天不打算出门。", "Wǒ jīntiān bù dǎsuàn chūmén.", "Hoy no tengo pensado salir."],
+["他打算明天坐车去学校。", "Tā dǎsuàn míngtiān zuò chē qù xuéxiào.", "Él piensa ir mañana a la escuela en coche."],
+["她打算跟朋友一起去超市。", "Tā dǎsuàn gēn péngyou yìqǐ qù chāoshì.", "Ella piensa ir al supermercado con sus amigos."],
+["我本来打算今天买书。", "Wǒ běnlái dǎsuàn jīntiān mǎi shū.", "Originalmente pensaba comprar libros hoy."],
+["你打算几点到家？", "Nǐ dǎsuàn jǐ diǎn dào jiā?", "¿A qué hora piensas llegar a casa?"],
+["他打算毕业以后去别的城市工作。", "Tā dǎsuàn bìyè yǐhòu qù bié de chéngshì gōngzuò.", "Él piensa ir a trabajar a otra ciudad después de graduarse."],
+["我们本来打算周末去喝咖啡。", "Wǒmen běnlái dǎsuàn zhōumò qù hē kāfēi.", "Originalmente pensábamos ir a tomar café el fin de semana."],
+["她本来打算今天早点到学校，但是还是迟到了。", "Tā běnlái dǎsuàn jīntiān zǎo diǎn dào xuéxiào, dànshì háishi chídào le.", "Ella originalmente pensaba llegar un poco más temprano a la escuela hoy, pero aun así llegó tarde."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

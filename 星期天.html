@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星期天</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["星期天？", "Xīngqītiān?", "¿Domingo?"],
+  ["星期天好。", "Xīngqītiān hǎo.", "Buen domingo."],
+  ["星期天很忙。", "Xīngqītiān hěn máng.", "El domingo estoy muy ocupado."],
+  ["今天星期天很忙。", "Jīntiān xīngqītiān hěn máng.", "Hoy domingo estoy muy ocupado."],
+  ["我想星期天去学校。", "Wǒ xiǎng xīngqītiān qù xuéxiào.", "Quiero ir a la escuela el domingo."],
+  ["今天我想星期天去学校。", "Jīntiān wǒ xiǎng xīngqītiān qù xuéxiào.", "Hoy quiero ir a la escuela el domingo."],
+  ["星期天我想和朋友去学校。", "Xīngqītiān wǒ xiǎng hé péngyou qù xuéxiào.", "El domingo quiero ir a la escuela con un amigo."],
+  ["今天星期天我想和朋友去学校。", "Jīntiān xīngqītiān wǒ xiǎng hé péngyou qù xuéxiào.", "Hoy domingo quiero ir a la escuela con un amigo."],
+  ["今天星期天天气很好我想去学校。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng qù xuéxiào.", "Hoy domingo hace muy buen tiempo; quiero ir a la escuela."],
+  ["今天星期天我想和朋友一起去学校看书。", "Jīntiān xīngqītiān wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū.", "Hoy domingo quiero ir con un amigo a la escuela a leer."],
+  ["今天星期天天气很好我想和朋友一起去学校看书。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū.", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer."],
+  ["今天星期天天气很好我想和朋友一起去学校看书可以吗？", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma?", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer, ¿te parece?"],
+  ["今天星期天天气很好我想和朋友一起去学校看书可以吗明天一起做饭。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn.", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer, ¿te parece? Mañana cocinamos juntos."],
+  ["今天星期天天气很好我想和朋友一起去学校看书可以吗明天一起做饭她很爱家。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn tā hěn ài jiā.", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer, ¿te parece? Mañana cocinamos juntos; ella quiere mucho a su familia."],
+  ["今天星期天天气很好我想和朋友一起去学校看书可以吗明天一起做饭她很爱家我妹妹喜欢咖啡。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn tā hěn ài jiā wǒ mèimei xǐhuān kāfēi.", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer, ¿te parece? Mañana cocinamos juntos; ella quiere mucho a su familia y a mi hermana menor le gusta el café."],
+  ["今天星期天天气很好我想和朋友一起去学校看书可以吗明天一起做饭她很爱家我妹妹喜欢咖啡我们打算去喝一杯茶。", "Jīntiān xīngqītiān tiānqì hěn hǎo wǒ xiǎng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn tā hěn ài jiā wǒ mèimei xǐhuān kāfēi wǒmen dǎsuàn qù hē yì bēi chá.", "Hoy domingo hace muy buen tiempo; quiero ir con un amigo a la escuela a leer, ¿te parece? Mañana cocinamos juntos; ella quiere mucho a su familia, a mi hermana menor le gusta el café y pensamos ir a tomar una taza de té."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

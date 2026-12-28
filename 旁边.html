@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旁边</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Nota: 边 no está en la lista original; 旁 sí.
+const ORACIONES = [
+["在旁边。", "Zài pángbiān.", "Está al lado."],
+["我在旁边。", "Wǒ zài pángbiān.", "Estoy al lado."],
+["学校在旁边。", "Xuéxiào zài pángbiān.", "La escuela está al lado."],
+["他在学校旁边。", "Tā zài xuéxiào pángbiān.", "Él está al lado de la escuela."],
+["我家在学校旁边。", "Wǒ jiā zài xuéxiào pángbiān.", "Mi casa está al lado de la escuela."],
+["宾馆旁边有超市吗？", "Bīnguǎn pángbiān yǒu chāoshì ma?", "¿Hay un supermercado al lado del hotel?"],
+["我们学校旁边有超市。", "Wǒmen xuéxiào pángbiān yǒu chāoshì.", "Al lado de nuestra escuela hay un supermercado."],
+["我家旁边有超市和学校。", "Wǒ jiā pángbiān yǒu chāoshì hé xuéxiào.", "Al lado de mi casa hay un supermercado y una escuela."],
+["学校旁边有超市和咖啡吗？", "Xuéxiào pángbiān yǒu chāoshì hé kāfēi ma?", "¿Hay un supermercado y café al lado de la escuela?"],
+["我们学校旁边有超市和咖啡。", "Wǒmen xuéxiào pángbiān yǒu chāoshì hé kāfēi.", "Al lado de nuestra escuela hay un supermercado y café."],
+["我们学校旁边有超市和咖啡吗？", "Wǒmen xuéxiào pángbiān yǒu chāoshì hé kāfēi ma?", "¿Hay un supermercado y café al lado de nuestra escuela?"],
+["我家旁边有超市，学校旁边有咖啡。", "Wǒ jiā pángbiān yǒu chāoshì, xuéxiào pángbiān yǒu kāfēi.", "Al lado de mi casa hay un supermercado; al lado de la escuela hay café."],
+["学校旁边有超市，我家旁边有咖啡吗？", "Xuéxiào pángbiān yǒu chāoshì, wǒ jiā pángbiān yǒu kāfēi ma?", "Al lado de la escuela hay un supermercado; ¿hay café al lado de mi casa?"],
+["我们学校旁边有超市，我家旁边有咖啡。", "Wǒmen xuéxiào pángbiān yǒu chāoshì, wǒ jiā pángbiān yǒu kāfēi.", "Al lado de nuestra escuela hay un supermercado; al lado de mi casa hay café."],
+["我们学校旁边有超市，我家旁边有咖啡吗？", "Wǒmen xuéxiào pángbiān yǒu chāoshì, wǒ jiā pángbiān yǒu kāfēi ma?", "Al lado de nuestra escuela hay un supermercado; ¿hay café al lado de mi casa?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

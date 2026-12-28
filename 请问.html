@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>请问</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["请问？", "Qǐngwèn?", "¿Disculpe?"],
+  ["请问这个？", "Qǐngwèn zhège?", "¿Disculpe, este?"],
+  ["请问多少钱？", "Qǐngwèn duōshao qián?", "¿Disculpe, cuánto cuesta?"],
+  ["请问这个多少钱？", "Qǐngwèn zhège duōshao qián?", "¿Disculpe, cuánto cuesta este?"],
+  ["请问这个咖啡贵吗？", "Qǐngwèn zhège kāfēi guì ma?", "¿Disculpe, este café es caro?"],
+  ["请问今天天气很好吗？", "Qǐngwèn jīntiān tiānqì hěn hǎo ma?", "¿Disculpe, hoy hace muy buen tiempo?"],
+  ["请问这个城市天气好吗？", "Qǐngwèn zhège chéngshì tiānqì hǎo ma?", "¿Disculpe, hace buen tiempo en esta ciudad?"],
+  ["请问今天可以和朋友一起吗？", "Qǐngwèn jīntiān kěyǐ hé péngyou yìqǐ ma?", "¿Disculpe, hoy puedo estar con un amigo?"],
+  ["请问周末可以和朋友一起喝咖啡吗？", "Qǐngwèn zhōumò kěyǐ hé péngyou yìqǐ hē kāfēi ma?", "¿Disculpe, el fin de semana podemos tomar café con un amigo?"],
+  ["请问今天可以和朋友一起去学校看书吗？", "Qǐngwèn jīntiān kěyǐ hé péngyou yìqǐ qù xuéxiào kàn shū ma?", "¿Disculpe, hoy puedo ir con un amigo a la escuela a leer?"],
+  ["请问周末可以和朋友一起去学校参加比赛吗？", "Qǐngwèn zhōumò kěyǐ hé péngyou yìqǐ qù xuéxiào cānjiā bǐsài ma?", "¿Disculpe, el fin de semana podemos ir con un amigo a la escuela a participar en la competencia?"],
+  ["请问今天天气很好可以和朋友一起去学校看书吗？", "Qǐngwèn jīntiān tiānqì hěn hǎo kěyǐ hé péngyou yìqǐ qù xuéxiào kàn shū ma?", "¿Disculpe, hoy hace muy buen tiempo; puedo ir con un amigo a la escuela a leer?"],
+  ["请问今天天气很好周末可以和朋友一起去学校看书吗？", "Qǐngwèn jīntiān tiānqì hěn hǎo zhōumò kěyǐ hé péngyou yìqǐ qù xuéxiào kàn shū ma?", "¿Disculpe, hoy hace muy buen tiempo; el fin de semana puedo ir con un amigo a la escuela a leer?"],
+  ["请问今天天气很好周末可以和朋友一起去学校参加比赛吗？", "Qǐngwèn jīntiān tiānqì hěn hǎo zhōumò kěyǐ hé péngyou yìqǐ qù xuéxiào cānjiā bǐsài ma?", "¿Disculpe, hoy hace muy buen tiempo; el fin de semana podemos ir con un amigo a la escuela a participar en la competencia?"],
+  ["请问今天天气很好周末可以和朋友一起去学校看书和喝咖啡吗？", "Qǐngwèn jīntiān tiānqì hěn hǎo zhōumò kěyǐ hé péngyou yìqǐ qù xuéxiào kàn shū hé hē kāfēi ma?", "¿Disculpe, hoy hace muy buen tiempo; el fin de semana podemos ir con un amigo a la escuela a leer y tomar café?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

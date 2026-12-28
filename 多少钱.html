@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多少钱</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["多少钱？", "Duōshao qián?", "¿Cuánto cuesta?"],
+  ["这个多少钱？", "Zhège duōshao qián?", "¿Cuánto cuesta este?"],
+  ["咖啡多少钱？", "Kāfēi duōshao qián?", "¿Cuánto cuesta el café?"],
+  ["这杯咖啡多少钱？", "Zhè bēi kāfēi duōshao qián?", "¿Cuánto cuesta esta taza de café?"],
+  ["一杯咖啡多少钱？", "Yì bēi kāfēi duōshao qián?", "¿Cuánto cuesta una taza de café?"],
+  ["我想问咖啡多少钱？", "Wǒ xiǎng wèn kāfēi duōshao qián?", "Quiero preguntar cuánto cuesta el café."],
+  ["我想买这个，多少钱？", "Wǒ xiǎng mǎi zhège, duōshao qián?", "Quiero comprar este, ¿cuánto cuesta?"],
+  ["这个咖啡比较贵，多少钱？", "Zhège kāfēi bǐjiào guì, duōshao qián?", "Este café es bastante caro, ¿cuánto cuesta?"],
+  ["我想买一杯咖啡，多少钱？", "Wǒ xiǎng mǎi yì bēi kāfēi, duōshao qián?", "Quiero comprar una taza de café, ¿cuánto cuesta?"],
+  ["今天我想去超市买牛奶，多少钱？", "Jīntiān wǒ xiǎng qù chāoshì mǎi niúnǎi, duōshao qián?", "Hoy quiero ir al supermercado a comprar leche, ¿cuánto cuesta?"],
+  ["周末我想和朋友去学校喝咖啡，多少钱？", "Zhōumò wǒ xiǎng hé péngyou qù xuéxiào hē kāfēi, duōshao qián?", "El fin de semana quiero ir con un amigo a la escuela a tomar café, ¿cuánto cuesta?"],
+  ["今天天气很好，我想和朋友去超市买这个，多少钱？", "Jīntiān tiānqì hěn hǎo, wǒ xiǎng hé péngyou qù chāoshì mǎi zhège, duōshao qián?", "Hoy hace muy buen tiempo; quiero ir con un amigo al supermercado a comprar esto, ¿cuánto cuesta?"],
+  ["今天天气很好，我想周末和朋友去学校喝一杯咖啡，多少钱？", "Jīntiān tiānqì hěn hǎo, wǒ xiǎng zhōumò hé péngyou qù xuéxiào hē yì bēi kāfēi, duōshao qián?", "Hoy hace muy buen tiempo; quiero ir el fin de semana con un amigo a la escuela a tomar una taza de café, ¿cuánto cuesta?"],
+  ["今天天气很好，我想周末和朋友去超市买牛奶和咖啡，多少钱？", "Jīntiān tiānqì hěn hǎo, wǒ xiǎng zhōumò hé péngyou qù chāoshì mǎi niúnǎi hé kāfēi, duōshao qián?", "Hoy hace muy buen tiempo; quiero ir el fin de semana con un amigo al supermercado a comprar leche y café, ¿cuánto cuesta?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

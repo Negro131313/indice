@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贵</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 贵.
+// El resto de caracteres chinos está en la lista del usuario.
+const ORACIONES = [
+["贵。", "Guì.", "Es caro."],
+["很贵。", "Hěn guì.", "Es muy caro."],
+["这个很贵。", "Zhège hěn guì.", "Este es muy caro."],
+["这个杯子很贵。", "Zhège bēizi hěn guì.", "Esta taza es muy cara."],
+["这个杯子太贵了。", "Zhège bēizi tài guì le.", "Esta taza es demasiado cara."],
+["这个杯子太贵了，我不买。", "Zhège bēizi tài guì le, wǒ bù mǎi.", "Esta taza es demasiado cara; no la compro."],
+["这个杯子太贵了，我不买，想喝咖啡。", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi.", "Esta taza es demasiado cara; no la compro y quiero beber café."],
+["这个杯子太贵了，我不买，想喝咖啡，可以吗？", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi, kěyǐ ma?", "Esta taza es demasiado cara; no la compro y quiero beber café, ¿está bien?"],
+["这个杯子太贵了，我不买，想喝咖啡，可以和朋友一起去吗？", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi, kěyǐ hé péngyou yìqǐ qù ma?", "Esta taza es demasiado cara; no la compro y quiero beber café, ¿puedo ir con mis amigos?"],
+["这个杯子太贵了，我不买，想喝咖啡，可以和朋友一起去学校吗？", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi, kěyǐ hé péngyou yìqǐ qù xuéxiào ma?", "Esta taza es demasiado cara; no la compro y quiero beber café, ¿puedo ir con mis amigos a la escuela?"],
+["这个杯子太贵了，我不买，想喝咖啡，可以和朋友一起去学校学习中文吗？", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi, kěyǐ hé péngyou yìqǐ qù xuéxiào xuéxí Zhōngwén ma?", "Esta taza es demasiado cara; no la compro y quiero beber café, ¿puedo ir con mis amigos a la escuela a estudiar chino?"],
+["这个杯子太贵了，我不买，想喝咖啡，可以和朋友一起去学校学习中文，周末一起做饭吗？", "Zhège bēizi tài guì le, wǒ bù mǎi, xiǎng hē kāfēi, kěyǐ hé péngyou yìqǐ qù xuéxiào xuéxí Zhōngwén, zhōumò yìqǐ zuòfàn ma?", "Esta taza es demasiado cara; no la compro y quiero beber café, ¿puedo ir con mis amigos a la escuela a estudiar chino y cocinar juntos el fin de semana?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

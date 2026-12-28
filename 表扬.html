@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表扬</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+const ORACIONES = [
+["他表扬我了。", "Tā biǎoyáng wǒ le.", "Él me felicitó."],
+["老师表扬了我。", "Lǎoshī biǎoyáng le wǒ.", "El profesor me elogió."],
+["你为什么表扬他？", "Nǐ wèishénme biǎoyáng tā?", "¿Por qué lo elogias?"],
+["她很喜欢被表扬。", "Tā hěn xǐhuān bèi biǎoyáng.", "A ella le gusta mucho que la elogien."],
+["他因为成绩好被表扬了。", "Tā yīnwèi chéngjì hǎo bèi biǎoyáng le.", "Lo elogiaron porque obtuvo buenas calificaciones."],
+["我想表扬她。", "Wǒ xiǎng biǎoyáng tā.", "Quiero elogiarla."],
+["你应该表扬你的朋友。", "Nǐ yīnggāi biǎoyáng nǐ de péngyou.", "Deberías elogiar a tu amigo."],
+["妈妈表扬了我的妹妹。", "Māma biǎoyáng le wǒ de mèimei.", "Mamá elogió a mi hermana menor."],
+["他今天得到了老师的表扬。", "Tā jīntiān dédào le lǎoshī de biǎoyáng.", "Hoy recibió elogios del profesor."],
+["老师表扬了我们写的字。", "Lǎoshī biǎoyáng le wǒmen xiě de zì.", "El profesor elogió los caracteres que escribimos."],
+["她被表扬以后很高兴。", "Tā bèi biǎoyáng yǐhòu hěn gāoxìng.", "Ella se puso muy contenta después de recibir el elogio."],
+["老师不仅表扬了他，并且表扬了他的朋友。", "Lǎoshī bùjǐn biǎoyáng le tā, bìngqiě biǎoyáng le tā de péngyou.", "El profesor no solo lo elogió a él, sino también a su amigo."],
+["我们应该表扬按时到学校的学生。", "Wǒmen yīnggāi biǎoyáng ànshí dào xuéxiào de xuésheng.", "Deberíamos elogiar a los estudiantes que llegan a tiempo a la escuela."],
+["他本来以为老师不会表扬他，没想到老师今天表扬了他。", "Tā běnlái yǐwéi lǎoshī bú huì biǎoyáng tā, méi xiǎngdào lǎoshī jīntiān biǎoyáng le tā.", "Él pensaba que el profesor no lo elogiaría, pero hoy lo elogió inesperadamente."],
+["虽然她昨天迟到了，但是因为今天的成绩很好，还是被老师表扬了。", "Suīrán tā zuótiān chídào le, dànshì yīnwèi jīntiān de chéngjì hěn hǎo, háishi bèi lǎoshī biǎoyáng le.", "Aunque ayer llegó tarde, el profesor la elogió porque hoy obtuvo muy buenas calificaciones."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{width:100%;max-width:640px;box-sizing:border-box;padding:40px 16px;border:6px double #c8332b}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

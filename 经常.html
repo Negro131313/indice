@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经常</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 有点.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["经常去。", "Jīngcháng qù.", "Voy a menudo."],
+  ["我经常去。", "Wǒ jīngcháng qù.", "Yo voy a menudo."],
+  ["我经常去学校。", "Wǒ jīngcháng qù xuéxiào.", "Voy a la escuela a menudo."],
+  ["我经常和朋友去。", "Wǒ jīngcháng hé péngyou qù.", "Voy a menudo con un amigo."],
+  ["我经常和朋友去学校。", "Wǒ jīngcháng hé péngyou qù xuéxiào.", "Voy a la escuela a menudo con un amigo."],
+  ["我经常和朋友一起去学校。", "Wǒ jīngcháng hé péngyou yìqǐ qù xuéxiào.", "Voy a la escuela a menudo con un amigo."],
+  ["今天天气很好我经常去学校。", "Jīntiān tiānqì hěn hǎo wǒ jīngcháng qù xuéxiào.", "Hoy hace muy buen tiempo; voy a la escuela a menudo."],
+  ["我经常和朋友一起去学校看书。", "Wǒ jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū.", "Voy a la escuela a menudo con un amigo a leer."],
+  ["今天天气很好我经常去学校看书。", "Jīntiān tiānqì hěn hǎo wǒ jīngcháng qù xuéxiào kàn shū.", "Hoy hace muy buen tiempo; voy a la escuela a menudo a leer."],
+  ["周末我经常和朋友一起去学校看书。", "Zhōumò wǒ jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū.", "El fin de semana voy a la escuela a menudo con un amigo a leer."],
+  ["今天天气很好我经常和朋友去学校看书。", "Jīntiān tiānqì hěn hǎo wǒ jīngcháng hé péngyou qù xuéxiào kàn shū.", "Hoy hace muy buen tiempo; voy a la escuela a menudo con un amigo a leer."],
+  ["今天天气很好我周末经常和朋友一起去学校看书。", "Jīntiān tiānqì hěn hǎo wǒ zhōumò jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū.", "Hoy hace muy buen tiempo; el fin de semana voy a la escuela a menudo con un amigo a leer."],
+  ["我觉得今天天气很好我周末经常和朋友一起去学校看书。", "Wǒ juéde jīntiān tiānqì hěn hǎo wǒ zhōumò jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū.", "Creo que hoy hace muy buen tiempo; el fin de semana voy a la escuela a menudo con un amigo a leer."],
+  ["今天天气很好我周末经常和朋友一起去学校看书可以吗？", "Jīntiān tiānqì hěn hǎo wǒ zhōumò jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma?", "Hoy hace muy buen tiempo; el fin de semana voy a la escuela a menudo con un amigo a leer, ¿te parece?"],
+  ["今天天气很好我周末经常和朋友一起去学校看书可以吗明天一起做饭。", "Jīntiān tiānqì hěn hǎo wǒ zhōumò jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn.", "Hoy hace muy buen tiempo; el fin de semana voy a la escuela a menudo con un amigo a leer, ¿te parece? Mañana cocinamos juntos."],
+  ["今天天气很好我周末经常和朋友一起去学校看书可以吗明天一起做饭她很爱家。", "Jīntiān tiānqì hěn hǎo wǒ zhōumò jīngcháng hé péngyou yìqǐ qù xuéxiào kàn shū kěyǐ ma míngtiān yìqǐ zuòfàn tā hěn ài jiā.", "Hoy hace muy buen tiempo; el fin de semana voy a la escuela a menudo con un amigo a leer, ¿te parece? Mañana cocinamos juntos; ella quiere mucho a su familia."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

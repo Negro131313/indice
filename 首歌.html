@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首歌</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["这首歌很好听。", "Zhè shǒu gē hěn hǎotīng.", "Esta canción suena muy bien."],
+["我喜欢这首歌。", "Wǒ xǐhuān zhè shǒu gē.", "Me gusta esta canción."],
+["你会唱这首歌吗？", "Nǐ huì chàng zhè shǒu gē ma?", "¿Sabes cantar esta canción?"],
+["她在听这首歌。", "Tā zài tīng zhè shǒu gē.", "Ella está escuchando esta canción."],
+["他不喜欢这首歌。", "Tā bù xǐhuān zhè shǒu gē.", "A él no le gusta esta canción."],
+["我昨天听了这首歌。", "Wǒ zuótiān tīng le zhè shǒu gē.", "Ayer escuché esta canción."],
+["这首歌是我朋友唱的。", "Zhè shǒu gē shì wǒ péngyou chàng de.", "Esta canción la canta mi amigo."],
+["我们一起唱这首歌吧。", "Wǒmen yìqǐ chàng zhè shǒu gē ba.", "Cantemos juntos esta canción."],
+["你知道这首歌叫什么吗？", "Nǐ zhīdào zhè shǒu gē jiào shénme ma?", "¿Sabes cómo se llama esta canción?"],
+["我妹妹很喜欢听这首歌。", "Wǒ mèimei hěn xǐhuān tīng zhè shǒu gē.", "A mi hermana menor le gusta mucho escuchar esta canción."],
+["我本来不喜欢这首歌，现在很喜欢。", "Wǒ běnlái bù xǐhuān zhè shǒu gē, xiànzài hěn xǐhuān.", "Al principio no me gustaba esta canción, pero ahora me gusta mucho."],
+["她昨天在学校唱的这首歌很好听。", "Tā zuótiān zài xuéxiào chàng de zhè shǒu gē hěn hǎotīng.", "Esta canción que ella cantó ayer en la escuela suena muy bien."],
+["我朋友打算周末去学校唱这首歌。", "Wǒ péngyou dǎsuàn zhōumò qù xuéxiào chàng zhè shǒu gē.", "Mi amigo piensa ir a la escuela el fin de semana para cantar esta canción."],
+["虽然我很喜欢这首歌，但是我不会唱。", "Suīrán wǒ hěn xǐhuān zhè shǒu gē, dànshì wǒ bú huì chàng.", "Aunque me gusta mucho esta canción, no sé cantarla."],
+["我本来打算今天跟朋友一起唱这首歌，但是他今天太忙了。", "Wǒ běnlái dǎsuàn jīntiān gēn péngyou yìqǐ chàng zhè shǒu gē, dànshì tā jīntiān tài máng le.", "Originalmente pensaba cantar esta canción hoy con mi amigo, pero hoy está demasiado ocupado."]
+
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

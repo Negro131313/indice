@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>很棒</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todos los caracteres chinos están en la lista del usuario.
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["很棒。", "Hěn bàng.", "Es muy bueno."],
+["今天很棒。", "Jīntiān hěn bàng.", "Hoy es muy bueno."],
+["今天天气很棒。", "Jīntiān tiānqì hěn bàng.", "Hoy el tiempo es muy bueno."],
+["今天天气很棒吗？", "Jīntiān tiānqì hěn bàng ma?", "¿Hoy el tiempo es muy bueno?"],
+["今天天气很棒，很好。", "Jīntiān tiānqì hěn bàng, hěn hǎo.", "Hoy el tiempo es muy bueno, muy bien."],
+["今天天气很棒，我也很好。", "Jīntiān tiānqì hěn bàng, wǒ yě hěn hǎo.", "Hoy el tiempo es muy bueno y yo también estoy muy bien."],
+["今天天气很棒，我们一起去。", "Jīntiān tiānqì hěn bàng, wǒmen yìqǐ qù.", "Hoy el tiempo es muy bueno; vamos juntos."],
+["今天天气很棒，我们一起去学校。", "Jīntiān tiānqì hěn bàng, wǒmen yìqǐ qù xuéxiào.", "Hoy el tiempo es muy bueno; vamos juntos a la escuela."],
+["今天天气很棒，我和朋友一起去学校。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou yìqǐ qù xuéxiào.", "Hoy el tiempo es muy bueno; mis amigos y yo vamos juntos a la escuela."],
+["今天天气很棒，我和朋友一起去学校学习。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou yìqǐ qù xuéxiào xuéxí.", "Hoy el tiempo es muy bueno; mis amigos y yo vamos juntos a la escuela a estudiar."],
+["今天天气很棒，我和朋友一起去学校学习中文。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou yìqǐ qù xuéxiào xuéxí Zhōngwén.", "Hoy el tiempo es muy bueno; mis amigos y yo vamos juntos a la escuela a estudiar chino."],
+["今天天气很棒，我和朋友打算一起去学校学习中文。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou dǎsuàn yìqǐ qù xuéxiào xuéxí Zhōngwén.", "Hoy el tiempo es muy bueno; mis amigos y yo planeamos ir juntos a la escuela a estudiar chino."],
+["今天天气很棒，我和朋友打算周末一起去学校学习中文。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou dǎsuàn zhōumò yìqǐ qù xuéxiào xuéxí Zhōngwén.", "Hoy el tiempo es muy bueno; mis amigos y yo planeamos ir juntos el fin de semana a la escuela a estudiar chino."],
+["今天天气很棒，我和朋友打算周末一起去学校教室学习中文。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou dǎsuàn zhōumò yìqǐ qù xuéxiào jiàoshì xuéxí Zhōngwén.", "Hoy el tiempo es muy bueno; mis amigos y yo planeamos ir juntos el fin de semana al aula de la escuela a estudiar chino."],
+["今天天气很棒，我和朋友打算周末一起去学校教室喝咖啡和学习中文。", "Jīntiān tiānqì hěn bàng, wǒ hé péngyou dǎsuàn zhōumò yìqǐ qù xuéxiào jiàoshì hē kāfēi hé xuéxí Zhōngwén.", "Hoy el tiempo es muy bueno; mis amigos y yo planeamos ir juntos el fin de semana al aula de la escuela a beber café y estudiar chino."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

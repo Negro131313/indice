@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见面</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 见面.
+// El resto de caracteres chinos está en la lista del usuario.
+const ORACIONES = [
+["见面。", "Jiànmiàn.", "Nos vemos."],
+["今天见面。", "Jīntiān jiànmiàn.", "Nos vemos hoy."],
+["今天见面吗？", "Jīntiān jiànmiàn ma?", "¿Nos vemos hoy?"],
+["今天见面吧。", "Jīntiān jiànmiàn ba.", "Nos vemos hoy, ¿vale?"],
+["我们明天见面。", "Wǒmen míngtiān jiànmiàn.", "Nos vemos mañana."],
+["我们明天见面吧。", "Wǒmen míngtiān jiànmiàn ba.", "Nos vemos mañana, ¿vale?"],
+["我们明天见面，好吗？", "Wǒmen míngtiān jiànmiàn, hǎo ma?", "Nos vemos mañana, ¿de acuerdo?"],
+["我们明天见面，一起喝咖啡。", "Wǒmen míngtiān jiànmiàn, yìqǐ hē kāfēi.", "Nos vemos mañana y bebemos café juntos."],
+["我们明天见面，一起喝咖啡，好吗？", "Wǒmen míngtiān jiànmiàn, yìqǐ hē kāfēi, hǎo ma?", "Nos vemos mañana y bebemos café juntos, ¿de acuerdo?"],
+["我们明天见面，一起喝咖啡，一起看书。", "Wǒmen míngtiān jiànmiàn, yìqǐ hē kāfēi, yìqǐ kàn shū.", "Nos vemos mañana, bebemos café juntos y leemos juntos."],
+["我们明天见面，一起喝咖啡，一起看书，好吗？", "Wǒmen míngtiān jiànmiàn, yìqǐ hē kāfēi, yìqǐ kàn shū, hǎo ma?", "Nos vemos mañana, bebemos café juntos y leemos juntos, ¿de acuerdo?"],
+["我们明天见面，一起喝咖啡，一起看书，一起写字，好吗？", "Wǒmen míngtiān jiànmiàn, yìqǐ hē kāfēi, yìqǐ kàn shū, yìqǐ xiě zì, hǎo ma?", "Nos vemos mañana, bebemos café juntos, leemos juntos y escribimos juntos, ¿de acuerdo?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

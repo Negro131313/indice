@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["吃面。", "Chī miàn.", "Comer fideos."],
+["我吃面。", "Wǒ chī miàn.", "Como fideos."],
+["她喜欢吃面。", "Tā xǐhuān chī miàn.", "A ella le gusta comer fideos."],
+["你想吃面吗？", "Nǐ xiǎng chī miàn ma?", "¿Quieres comer fideos?"],
+["我今天想吃面。", "Wǒ jīntiān xiǎng chī miàn.", "Hoy quiero comer fideos."],
+["他不喜欢吃面。", "Tā bù xǐhuān chī miàn.", "A él no le gusta comer fideos."],
+["我们一起吃面吧。", "Wǒmen yìqǐ chī miàn ba.", "Comamos fideos juntos."],
+["我昨天和朋友一起吃面。", "Wǒ zuótiān hé péngyou yìqǐ chī miàn.", "Ayer comí fideos con mis amigos."],
+["她今天不想吃面，想喝茶。", "Tā jīntiān bù xiǎng chī miàn, xiǎng hē chá.", "Hoy ella no quiere comer fideos, quiere tomar té."],
+["我妈妈很喜欢做饭，也喜欢做面。", "Wǒ māma hěn xǐhuān zuòfàn, yě xǐhuān zuò miàn.", "A mi mamá le gusta mucho cocinar y también preparar fideos."],
+["你周末打算和朋友一起吃面吗？", "Nǐ zhōumò dǎsuàn hé péngyou yìqǐ chī miàn ma?", "¿Piensas comer fideos con tus amigos el fin de semana?"],
+["我本来打算今天吃面，但是我没有时间。", "Wǒ běnlái dǎsuàn jīntiān chī miàn, dànshì wǒ méiyǒu shíjiān.", "Originalmente pensaba comer fideos hoy, pero no tengo tiempo."],
+["我朋友喜欢吃面，也喜欢喝咖啡。", "Wǒ péngyou xǐhuān chī miàn, yě xǐhuān hē kāfēi.", "A mi amigo le gusta comer fideos y también tomar café."],
+["我本来打算和朋友一起吃面，但是他今天太忙了。", "Wǒ běnlái dǎsuàn hé péngyou yìqǐ chī miàn, dànshì tā jīntiān tài máng le.", "Originalmente pensaba comer fideos con mi amigo, pero hoy está demasiado ocupado."],
+["我妈妈昨天在家做的面很好吃，我和朋友都很喜欢吃。", "Wǒ māma zuótiān zài jiā zuò de miàn hěn hǎochī, wǒ hé péngyou dōu hěn xǐhuān chī.", "Los fideos que mi mamá preparó ayer en casa estaban muy ricos, y a mis amigos y a mí nos gusta mucho comerlos."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>
