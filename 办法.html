@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办法</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 办法.
+// El resto de caracteres chinos está en la lista del usuario.
+const ORACIONES = [
+["办法。", "Bànfǎ.", "Solución."],
+["有办法。", "Yǒu bànfǎ.", "Hay una solución."],
+["有办法吗？", "Yǒu bànfǎ ma?", "¿Hay una solución?"],
+["这个办法很好。", "Zhège bànfǎ hěn hǎo.", "Este método es muy bueno."],
+["这个办法可以吗？", "Zhège bànfǎ kěyǐ ma?", "¿Está bien este método?"],
+["这个办法很好，可以吗？", "Zhège bànfǎ hěn hǎo, kěyǐ ma?", "Este método es muy bueno, ¿está bien?"],
+["我想知道这个办法可以吗？", "Wǒ xiǎng zhīdào zhège bànfǎ kěyǐ ma?", "Quiero saber si este método está bien."],
+["我想知道这个办法很好，可以吗？", "Wǒ xiǎng zhīdào zhège bànfǎ hěn hǎo, kěyǐ ma?", "Quiero saber si este método es muy bueno, ¿está bien?"],
+["我想知道这个办法，可以一起去学校吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ yìqǐ qù xuéxiào ma?", "Quiero saber si este método sirve y si podemos ir juntos a la escuela."],
+["我想知道这个办法，可以一起去学校学习中文吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ yìqǐ qù xuéxiào xuéxí Zhōngwén ma?", "Quiero saber si este método sirve y si podemos ir juntos a la escuela a estudiar chino."],
+["我想知道这个办法，可以周末一起去学校学习中文吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ zhōumò yìqǐ qù xuéxiào xuéxí Zhōngwén ma?", "Quiero saber si este método sirve y si podemos ir juntos el fin de semana a la escuela a estudiar chino."],
+["我想知道这个办法，可以周末一起喝咖啡，去学校学习中文吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ zhōumò yìqǐ hē kāfēi, qù xuéxiào xuéxí Zhōngwén ma?", "Quiero saber si este método sirve y si podemos beber café juntos el fin de semana e ir a la escuela a estudiar chino."],
+["我想知道这个办法，可以周末一起喝咖啡，和朋友去学校学习中文吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ zhōumò yìqǐ hē kāfēi, hé péngyou qù xuéxiào xuéxí Zhōngwén ma?", "Quiero saber si este método sirve y si podemos beber café juntos el fin de semana e ir con amigos a la escuela a estudiar chino."],
+["我想知道这个办法，可以周末一起喝咖啡，和朋友去学校学习中文，再一起做饭吗？", "Wǒ xiǎng zhīdào zhège bànfǎ, kěyǐ zhōumò yìqǐ hē kāfēi, hé péngyou qù xuéxiào xuéxí Zhōngwén, zài yìqǐ zuòfàn ma?", "Quiero saber si este método sirve y si podemos beber café juntos el fin de semana, ir con amigos a la escuela a estudiar chino y luego cocinar juntos."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

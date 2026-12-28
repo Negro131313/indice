@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上课</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+// [chino, pinyin, español]
+const ORACIONES = [
+["去上课。", "Qù shàngkè.", "Ir a clase."],
+["我去上课。", "Wǒ qù shàngkè.", "Voy a clase."],
+["他在上课。", "Tā zài shàngkè.", "Él está en clase."],
+["你今天上课吗？", "Nǐ jīntiān shàngkè ma?", "¿Tienes clase hoy?"],
+["她喜欢上课。", "Tā xǐhuān shàngkè.", "A ella le gusta ir a clase."],
+["我们明天上课。", "Wǒmen míngtiān shàngkè.", "Mañana tenemos clase."],
+["我今天上课很累。", "Wǒ jīntiān shàngkè hěn lèi.", "Hoy estoy muy cansado en clase."],
+["我们一起去上课吧。", "Wǒmen yìqǐ qù shàngkè ba.", "Vamos juntos a clase."],
+["你今天几点上课？", "Nǐ jīntiān jǐ diǎn shàngkè?", "¿A qué hora tienes clase hoy?"],
+["我昨天上课没听懂。", "Wǒ zuótiān shàngkè méi tīng dǒng.", "Ayer no entendí lo que escuché en clase."],
+["我本来打算今天去上课。", "Wǒ běnlái dǎsuàn jīntiān qù shàngkè.", "Originalmente pensaba ir a clase hoy."],
+["他昨天上课的时候很安静。", "Tā zuótiān shàngkè de shíhou hěn ānjìng.", "Ayer estuvo muy tranquilo durante la clase."],
+["我朋友周末也要上课。", "Wǒ péngyou zhōumò yě yào shàngkè.", "Mi amigo también tiene clase el fin de semana."],
+["我本来打算今天早点去学校上课。", "Wǒ běnlái dǎsuàn jīntiān zǎo diǎn qù xuéxiào shàngkè.", "Originalmente pensaba ir un poco más temprano a la escuela hoy para asistir a clase."],
+["我昨天晚上熬夜了，今天去学校上课的时候很累。", "Wǒ zuótiān wǎnshang áoyè le, jīntiān qù xuéxiào shàngkè de shíhou hěn lèi.", "Ayer por la noche me desvelé y hoy estaba muy cansado cuando fui a la escuela a clase."]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;      /* antes 640px → ahora más ancho */
+  box-sizing:border-box;
+  padding:80px 40px;    /* antes 40px 16px → ahora más alto y con más aire dentro */
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

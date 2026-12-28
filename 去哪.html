@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>去哪</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 去哪.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["去哪？", "Qù nǎ?", "¿Adónde?"],
+  ["你去哪？", "Nǐ qù nǎ?", "¿Adónde vas?"],
+  ["你想去哪？", "Nǐ xiǎng qù nǎ?", "¿Adónde quieres ir?"],
+  ["你想去哪喝？", "Nǐ xiǎng qù nǎ hē?", "¿Adónde quieres ir a beber?"],
+  ["周末你想去哪？", "Zhōumò nǐ xiǎng qù nǎ?", "¿Adónde quieres ir el fin de semana?"],
+  ["你想去哪喝咖啡？", "Nǐ xiǎng qù nǎ hē kāfēi?", "¿Adónde quieres ir a tomar café?"],
+  ["我想去学校，你去哪？", "Wǒ xiǎng qù xuéxiào, nǐ qù nǎ?", "Quiero ir a la escuela, ¿adónde vas?"],
+  ["周末你想去哪喝咖啡？", "Zhōumò nǐ xiǎng qù nǎ hē kāfēi?", "¿Adónde quieres ir a tomar café el fin de semana?"],
+  ["我想去咖啡馆，你想去哪？", "Wǒ xiǎng qù kāfēiguǎn, nǐ xiǎng qù nǎ?", "Quiero ir a la cafetería, ¿adónde quieres ir?"],
+  ["今天我想去咖啡馆，你去哪？", "Jīntiān wǒ xiǎng qù kāfēiguǎn, nǐ qù nǎ?", "Hoy quiero ir a la cafetería, ¿adónde vas?"],
+  ["周末我想去咖啡馆，你想去哪？", "Zhōumò wǒ xiǎng qù kāfēiguǎn, nǐ xiǎng qù nǎ?", "El fin de semana quiero ir a la cafetería, ¿adónde quieres ir?"],
+  ["周末我想去学校喝咖啡，你去哪？", "Zhōumò wǒ xiǎng qù xuéxiào hē kāfēi, nǐ qù nǎ?", "El fin de semana quiero ir a la escuela a tomar café, ¿adónde vas?"],
+  ["今天我想去学校喝咖啡，你想去哪？", "Jīntiān wǒ xiǎng qù xuéxiào hē kāfēi, nǐ xiǎng qù nǎ?", "Hoy quiero ir a la escuela a tomar café, ¿adónde quieres ir?"],
+  ["周末我想去一个安静的咖啡馆，你去哪？", "Zhōumò wǒ xiǎng qù yí ge ānjìng de kāfēiguǎn, nǐ qù nǎ?", "El fin de semana quiero ir a una cafetería tranquila, ¿adónde vas?"],
+  ["周末我想去一个安静的咖啡馆喝咖啡，你想去哪？", "Zhōumò wǒ xiǎng qù yí ge ānjìng de kāfēiguǎn hē kāfēi, nǐ xiǎng qù nǎ?", "El fin de semana quiero ir a una cafetería tranquila a tomar café, ¿adónde quieres ir?"]
+];
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>
