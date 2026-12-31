@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百分之</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud: 5,6,7,...,19
+// Todas contienen 百分之.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["百分之百对。", "Bǎi fēnzhī bǎi duì.", "Es cien por ciento correcto."],
+  ["百分之八很少。", "Bǎi fēnzhī bā hěn shǎo.", "El ocho por ciento es muy poco."],
+  ["百分之九也不少。", "Bǎi fēnzhī jiǔ yě bù shǎo.", "El nueve por ciento tampoco es poco."],
+  ["我觉得百分之百好。", "Wǒ juéde bǎi fēnzhī bǎi hǎo.", "Creo que es cien por ciento bueno."],
+  ["这个城市百分之百好。", "Zhège chéngshì bǎi fēnzhī bǎi hǎo.", "Esta ciudad es cien por ciento buena."],
+  ["北方的天气百分之百好。", "Běifāng de tiānqì bǎi fēnzhī bǎi hǎo.", "El tiempo del norte es cien por ciento bueno."],
+  ["我百分之百喜欢这个城市。", "Wǒ bǎi fēnzhī bǎi xǐhuan zhège chéngshì.", "Esta ciudad me gusta al cien por ciento."],
+  ["我觉得这个城市百分之百好。", "Wǒ juéde zhège chéngshì bǎi fēnzhī bǎi hǎo.", "Creo que esta ciudad es cien por ciento buena."],
+  ["我觉得这个城市百分之百安静。", "Wǒ juéde zhège chéngshì bǎi fēnzhī bǎi ānjìng.", "Creo que esta ciudad es cien por ciento tranquila."],
+  ["我觉得北方的城市百分之百安静。", "Wǒ juéde běifāng de chéngshì bǎi fēnzhī bǎi ānjìng.", "Creo que la ciudad del norte es cien por ciento tranquila."],
+  ["我百分之百喜欢去北方的城市旅游。", "Wǒ bǎi fēnzhī bǎi xǐhuan qù běifāng de chéngshì lǚyóu.", "Me gusta al cien por ciento ir a viajar a una ciudad del norte."],
+  ["我觉得这个城市百分之百安静，打算去。", "Wǒ juéde zhège chéngshì bǎi fēnzhī bǎi ānjìng, dǎsuan qù.", "Creo que esta ciudad es cien por ciento tranquila; pienso ir."],
+  ["周末我百分之百喜欢去北方的城市旅游。", "Zhōumò wǒ bǎi fēnzhī bǎi xǐhuan qù běifāng de chéngshì lǚyóu.", "El fin de semana me gusta al cien por ciento ir a viajar a una ciudad del norte."],
+  ["我觉得这个城市百分之百安静，打算去旅游。", "Wǒ juéde zhège chéngshì bǎi fēnzhī bǎi ānjìng, dǎsuan qù lǚyóu.", "Creo que esta ciudad es cien por ciento tranquila; pienso ir a viajar."],
+  ["周末我打算去北方的城市，那里百分之百安静。", "Zhōumò wǒ dǎsuan qù běifāng de chéngshì, nàlǐ bǎi fēnzhī bǎi ānjìng.", "El fin de semana pienso ir a una ciudad del norte; allí es cien por ciento tranquila."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

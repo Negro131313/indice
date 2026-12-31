@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oraciones</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// 20 oraciones en el orden del texto original.
+const ORACIONES = [
+  ["今天很冷。", "Jīntiān hěn lěng.", "Hoy hace mucho frío."],
+  ["她正在喝咖啡。", "Tā zhèngzài hē kāfēi.", "Ella está tomando café."],
+  ["我觉得这个很便宜。", "Wǒ juéde zhège hěn piányi.", "Creo que esto es muy barato."],
+  ["你应该按时睡觉。", "Nǐ yīnggāi ànshí shuìjiào.", "Deberías dormir a tiempo."],
+  ["我打算周末去旅游。", "Wǒ dǎsuàn zhōumò qù lǚyóu.", "Tengo pensado viajar el fin de semana."],
+  ["他已经买了两件衬衫。", "Tā yǐjīng mǎi le liǎng jiàn chènshān.", "Él ya compró dos camisas."],
+  ["今天的天气非常安静。", "Jīntiān de tiānqì fēicháng ānjìng.", "El clima de hoy está muy tranquilo."],
+  ["我妹妹正在医院工作。", "Wǒ mèimei zhèngzài yīyuàn gōngzuò.", "Mi hermana menor está trabajando en el hospital."],
+  ["我们需要保护这个城市。", "Wǒmen xūyào bǎohù zhège chéngshì.", "Necesitamos proteger esta ciudad."],
+  ["她不仅喜欢唱歌，还喜欢旅游。", "Tā bùjǐn xǐhuan chànggē, hái xǐhuan lǚyóu.", "A ella no solo le gusta cantar, sino que también le gusta viajar."],
+  ["如果你有时间，可以一起做饭。", "Rúguǒ nǐ yǒu shíjiān, kěyǐ yìqǐ zuòfàn.", "Si tienes tiempo, podemos cocinar juntos."],
+  ["我昨天在超市买了鸡蛋和牛奶。", "Wǒ zuótiān zài chāoshì mǎi le jīdàn hé niúnǎi.", "Ayer compré huevos y leche en el supermercado."],
+  ["因为今天很冷，所以我不想出门。", "Yīnwèi jīntiān hěn lěng, suǒyǐ wǒ bù xiǎng chūmén.", "Como hoy hace mucho frío, no quiero salir de casa."],
+  ["他每天先复习中文，然后练习写字。", "Tā měitiān xiān fùxí Zhōngwén, ránhòu liànxí xiězì.", "Todos los días primero repasa chino y después practica la escritura."],
+  ["虽然这个宾馆很贵，但是非常安静。", "Suīrán zhège bīnguǎn hěn guì, dànshì fēicháng ānjìng.", "Aunque este hotel es caro, es muy tranquilo."],
+  ["我希望以后有机会去北方旅游。", "Wǒ xīwàng yǐhòu yǒu jīhuì qù běifāng lǚyóu.", "Espero tener la oportunidad de viajar al norte en el futuro."],
+  ["你先去机场，然后给我打电话。", "Nǐ xiān qù jīchǎng, ránhòu gěi wǒ dǎ diànhuà.", "Primero ve al aeropuerto y después llámame."],
+  ["这件衬衫比那件便宜多了。", "Zhè jiàn chènshān bǐ nà jiàn piányi duō le.", "Esta camisa es mucho más barata que aquella."],
+  ["我以前不懂这些词语，现在已经懂了。", "Wǒ yǐqián bù dǒng zhèxiē cíyǔ, xiànzài yǐjīng dǒng le.", "Antes no entendía estas palabras, pero ahora ya las entiendo."],
+  ["不管遇到什么问题，我们都应该认真选择。", "Bùguǎn yùdào shénme wèntí, wǒmen dōu yīnggāi rènzhēn xuǎnzé.", "Sin importar qué problema encontremos, debemos elegir cuidadosamente."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.0rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.2rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.2rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

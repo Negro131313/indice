@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以后</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 以后.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["以后再说。", "Yǐhòu zài shuō.", "Lo hablamos después."],
+  ["以后一起去。", "Yǐhòu yīqǐ qù.", "Después vamos juntos."],
+  ["以后一起去吧。", "Yǐhòu yīqǐ qù ba.", "Después vamos juntos, ¿sí?"],
+  ["以后我们一起去。", "Yǐhòu wǒmen yīqǐ qù.", "Después vamos juntos (nosotros)."],
+  ["以后我们一起去吧。", "Yǐhòu wǒmen yīqǐ qù ba.", "Después vamos juntos, ¿vale?"],
+  ["以后一起去北方旅游。", "Yǐhòu yīqǐ qù běifāng lǚyóu.", "Después vamos juntos a viajar al norte."],
+  ["以后我打算去北方旅游。", "Yǐhòu wǒ dǎsuàn qù běifāng lǚyóu.", "Después pienso viajar al norte."],
+  ["以后我们打算去北方旅游。", "Yǐhòu wǒmen dǎsuàn qù běifāng lǚyóu.", "Después pensamos viajar al norte."],
+  ["以后我们打算去北方的城市。", "Yǐhòu wǒmen dǎsuàn qù běifāng de chéngshì.", "Después pensamos ir a una ciudad del norte."],
+  ["以后我觉得北方的天气比较冷。", "Yǐhòu wǒ juéde běifāng de tiānqì bǐjiào lěng.", "Después creo que el tiempo del norte es bastante frío."],
+  ["以后我打算去北方的城市看朋友。", "Yǐhòu wǒ dǎsuàn qù běifāng de chéngshì kàn péngyou.", "Después pienso ir a una ciudad del norte a ver a un amigo."],
+  ["因为北方很冷，所以以后我想喝咖啡。", "Yīnwèi běifāng hěn lěng, suǒyǐ yǐhòu wǒ xiǎng hē kāfēi.", "Como en el norte hace mucho frío, después quiero beber café."],
+  ["以后我打算去北方的城市旅游，看朋友。", "Yǐhòu wǒ dǎsuàn qù běifāng de chéngshì lǚyóu, kàn péngyou.", "Después pienso ir a una ciudad del norte a viajar y ver a un amigo."],
+  ["我希望以后一起去北方的城市旅游，看朋友。", "Wǒ xīwàng yǐhòu yīqǐ qù běifāng de chéngshì lǚyóu, kàn péngyou.", "Espero que después vayamos juntos a una ciudad del norte a viajar y ver a un amigo."],
+  ["如果以后有时间，我希望去北方的城市看朋友。", "Rúguǒ yǐhòu yǒu shíjiān, wǒ xīwàng qù běifāng de chéngshì kàn péngyou.", "Si después tengo tiempo, espero ir a una ciudad del norte a ver a un amigo."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

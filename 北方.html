@@ -9,23 +9,24 @@
 <script>
 // [chino, pinyin, español]
 // Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 北方.
 // Todos los caracteres chinos están en la lista del usuario.
 const ORACIONES = [
-// [chino, pinyin, español]
-const ORACIONES = [
-["北方冷。", "Běifāng lěng.", "El norte es frío."],
-["北方很冷。", "Běifāng hěn lěng.", "El norte es muy frío."],
-["北方天气冷。", "Běifāng tiānqì lěng.", "El clima del norte es frío."],
-["北方天气很冷。", "Běifāng tiānqì hěn lěng.", "El clima del norte es muy frío."],
-["我不喜欢去北方。", "Wǒ bù xǐhuān qù běifāng.", "No me gusta ir al norte."],
-["我打算去北方工作。", "Wǒ dǎsuàn qù běifāng gōngzuò.", "Pienso ir al norte a trabajar."],
-["我打算周末去北方工作。", "Wǒ dǎsuàn zhōumò qù běifāng gōngzuò.", "Pienso ir el fin de semana al norte a trabajar."],
-["我打算周末和朋友去北方。", "Wǒ dǎsuàn zhōumò hé péngyou qù běifāng.", "Pienso ir el fin de semana al norte con amigos."],
-["我打算周末和朋友一起去北方。", "Wǒ dǎsuàn zhōumò hé péngyou yìqǐ qù běifāng.", "Pienso ir el fin de semana con amigos juntos al norte."],
-["她打算周末和朋友一起去北方工作。", "Tā dǎsuàn zhōumò hé péngyou yìqǐ qù běifāng gōngzuò.", "Ella piensa ir el fin de semana con amigos juntos al norte a trabajar."],
-["我们打算周末和朋友一起去北方工作。", "Wǒmen dǎsuàn zhōumò hé péngyou yìqǐ qù běifāng gōngzuò.", "Nosotros pensamos ir el fin de semana con amigos juntos al norte a trabajar."],
-["我们打算今天和朋友一起去北方的超市买咖啡。", "Wǒmen dǎsuàn jīntiān hé péngyou yìqǐ qù běifāng de chāoshì mǎi kāfēi.", "Nosotros pensamos ir hoy con amigos juntos al supermercado del norte a comprar café."],
-["我们打算今天和朋友一起去北方的超市买咖啡，晚上一起喝咖啡。", "Wǒmen dǎsuàn jīntiān hé péngyou yìqǐ qù běifāng de chāoshì mǎi kāfēi, wǎnshang yìqǐ hē kāfēi.", "Nosotros pensamos ir hoy con amigos juntos al supermercado del norte a comprar café, y por la noche tomar café juntos."]
+  ["北方冷。", "Běifāng lěng.", "El norte es frío."],
+  ["北方很冷。", "Běifāng hěn lěng.", "El norte es muy frío."],
+  ["今天北方冷。", "Jīntiān běifāng lěng.", "Hoy el norte es frío."],
+  ["北方的天气冷。", "Běifāng de tiānqì lěng.", "El tiempo del norte es frío."],
+  ["北方的城市很冷。", "Běifāng de chéngshì hěn lěng.", "La ciudad del norte es muy fría."],
+  ["我想去北方的城市。", "Wǒ xiǎng qù běifāng de chéngshì.", "Quiero ir a una ciudad del norte."],
+  ["我觉得北方的城市冷。", "Wǒ juéde běifāng de chéngshì lěng.", "Creo que la ciudad del norte es fría."],
+  ["周末我想去北方的城市。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì.", "El fin de semana quiero ir a una ciudad del norte."],
+  ["我觉得北方的天气比较冷。", "Wǒ juéde běifāng de tiānqì bǐjiào lěng.", "Creo que el tiempo del norte es bastante frío."],
+  ["周末我想去北方的城市喝茶。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì hē chá.", "El fin de semana quiero ir a una ciudad del norte a beber té."],
+  ["周末我想去北方的城市看朋友。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì kàn péngyou.", "El fin de semana quiero ir a una ciudad del norte a ver a un amigo."],
+  ["周末我想去北方的城市喝两杯茶。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì hē liǎng bēi chá.", "El fin de semana quiero ir a una ciudad del norte a beber dos tazas de té."],
+  ["周末我想去北方的城市看朋友喝茶。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì kàn péngyou hē chá.", "El fin de semana quiero ir a una ciudad del norte a ver a un amigo y beber té."],
+  ["今天我觉得北方的天气比较冷，想喝茶。", "Jīntiān wǒ juéde běifāng de tiānqì bǐjiào lěng, xiǎng hē chá.", "Hoy creo que el tiempo del norte es bastante frío; quiero beber té."],
+  ["周末我想去北方的城市，看朋友，喝两杯咖啡。", "Zhōumò wǒ xiǎng qù běifāng de chéngshì, kàn péngyou, hē liǎng bēi kāfēi.", "El fin de semana quiero ir a una ciudad del norte, ver a un amigo y beber dos tazas de café."]
 ];
 
 </script>

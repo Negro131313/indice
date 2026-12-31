@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oraciones3</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// 20 oraciones nuevas, ordenadas de menor a mayor longitud.
+const ORACIONES = [
+  ["很冷。", "Hěn lěng.", "Hace mucho frío."],
+  ["她忙。", "Tā máng.", "Ella está ocupada."],
+  ["天冷。", "Tiān lěng.", "El día está frío."],
+  ["今天冷。", "Jīntiān lěng.", "Hoy hace frío."],
+  ["他工作。", "Tā gōngzuò.", "Él trabaja."],
+  ["她唱歌。", "Tā chànggē.", "Ella canta."],
+  ["今天很冷。", "Jīntiān hěn lěng.", "Hoy hace mucho frío."],
+  ["他买衬衫。", "Tā mǎi chènshān.", "Él compra una camisa."],
+  ["妹妹工作。", "Mèimei gōngzuò.", "La hermana menor trabaja."],
+  ["我喜欢咖啡。", "Wǒ xǐhuan kāfēi.", "Me gusta el café."],
+  ["她喜欢唱歌。", "Tā xǐhuan chànggē.", "A ella le gusta cantar."],
+  ["我打算旅游。", "Wǒ dǎsuan lǚyóu.", "Tengo pensado viajar."],
+  ["她喜欢喝咖啡。", "Tā xǐhuan hē kāfēi.", "A ella le gusta beber café."],
+  ["他打算去旅游。", "Tā dǎsuan qù lǚyóu.", "Él tiene pensado ir de viaje."],
+  ["妹妹在医院工作。", "Mèimei zài yīyuàn gōngzuò.", "La hermana menor trabaja en el hospital."],
+  ["我在超市买牛奶。", "Wǒ zài chāoshì mǎi niúnǎi.", "Compro leche en el supermercado."],
+  ["我妹妹喜欢去旅游。", "Wǒ mèimei xǐhuan qù lǚyóu.", "A mi hermana menor le gusta ir de viaje."],
+  ["因为冷我不想出门。", "Yīnwèi lěng wǒ bù xiǎng chūmén.", "Como hace frío, no quiero salir."],
+  ["这件衬衫比那件便宜。", "Zhè jiàn chènshān bǐ nà jiàn piányi.", "Esta camisa es más barata que aquella."],
+  ["他先复习中文然后写字。", "Tā xiān fùxí Zhōngwén ránhòu xiězì.", "Él primero repasa chino y luego escribe."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.0rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.2rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.2rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两</title>
+</head>
+<body>
+<script>
+// [chino, pinyin, español]
+// Oraciones ordenadas de menor a mayor longitud.
+// Todas contienen 两.
+// Todos los caracteres chinos están en la lista del usuario.
+const ORACIONES = [
+  ["两杯茶。", "Liǎng bēi chá.", "Dos tazas de té."],
+  ["喝两杯茶。", "Hē liǎng bēi chá.", "Beber dos tazas de té."],
+  ["我买两本书。", "Wǒ mǎi liǎng běn shū.", "Compro dos libros."],
+  ["两杯咖啡很好。", "Liǎng bēi kāfēi hěn hǎo.", "Dos tazas de café son muy buenas."],
+  ["两杯咖啡比较贵。", "Liǎng bēi kāfēi bǐjiào guì.", "Dos tazas de café son bastante caras."],
+  ["我觉得两杯咖啡贵。", "Wǒ juéde liǎng bēi kāfēi guì.", "Creo que dos tazas de café son caras."],
+  ["周末我买两本书和茶。", "Zhōumò wǒ mǎi liǎng běn shū hé chá.", "El fin de semana compro dos libros y té."],
+  ["我觉得两杯咖啡比较贵。", "Wǒ juéde liǎng bēi kāfēi bǐjiào guì.", "Creo que dos tazas de café son bastante caras."],
+  ["今天我想买两本书，也买茶。", "Jīntiān wǒ xiǎng mǎi liǎng běn shū, yě mǎi chá.", "Hoy quiero comprar dos libros y también té."],
+  ["周末我想买两本书，也想喝茶。", "Zhōumò wǒ xiǎng mǎi liǎng běn shū, yě xiǎng hē chá.", "El fin de semana quiero comprar dos libros y también quiero beber té."],
+  ["今天我觉得这两杯咖啡比较贵。", "Jīntiān wǒ juéde zhè liǎng bēi kāfēi bǐjiào guì.", "Hoy creo que estas dos tazas de café son bastante caras."],
+  ["今天我觉得这两杯咖啡比较贵，不买。", "Jīntiān wǒ juéde zhè liǎng bēi kāfēi bǐjiào guì, bù mǎi.", "Hoy creo que estas dos tazas de café son bastante caras; no las compro."],
+  ["周末我想去一家安静的宾馆喝两杯茶。", "Zhōumò wǒ xiǎng qù yì jiā ānjìng de bīnguǎn hē liǎng bēi chá.", "El fin de semana quiero ir a un hotel tranquilo a beber dos tazas de té."],
+  ["今天天气很好，我想去那家安静的宾馆喝两杯咖啡。", "Jīntiān tiānqì hěn hǎo, wǒ xiǎng qù nà jiā ānjìng de bīnguǎn hē liǎng bēi kāfēi.", "Hoy hace muy buen tiempo; quiero ir a ese hotel tranquilo a beber dos tazas de café."],
+  ["周末我想去那家安静的宾馆，喝两杯咖啡，也听两首歌。", "Zhōumò wǒ xiǎng qù nà jiā ānjìng de bīnguǎn, hē liǎng bēi kāfēi, yě tīng liǎng shǒu gē.", "El fin de semana quiero ir a ese hotel tranquilo, beber dos tazas de café y también escuchar dos canciones."]
+];
+
+</script>
+
+<script>
+document.head.insertAdjacentHTML("beforeend", `
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;font-family:system-ui,sans-serif;background:light-dark(#f3f5f4,#111a19);color:light-dark(#172321,#eef3f1);cursor:pointer;user-select:none}
+#marco{
+  width:100%;
+  max-width:900px;
+  box-sizing:border-box;
+  padding:80px 40px;
+  border:6px double #c8332b
+}
+#zh{font-size:clamp(2rem,9vw,3.5rem);font-family:KaiTi,"Kaiti SC",STKaiti,serif}
+#py{font-size:1.4rem;margin:12px 0;color:#c8332b}
+#es{font-size:1.3rem;min-height:3.2em;opacity:0;filter:blur(10px)}
+#es.visible{opacity:1;filter:blur(0);transition:opacity .8s,filter .8s}
+a{color:#c8332b;margin-top:20px}
+</style>
+`);
+
+document.body.innerHTML = `
+<div id="marco">
+  <div id="zh" lang="zh"></div>
+  <div id="py"></div>
+  <div id="es"></div>
+</div>
+<p id="n"></p>
+<a href="cuadritos.html">Volver a los cuadritos</a>
+`;
+
+const el = id => document.getElementById(id);
+let i = 0;
+let revelada = false;
+
+function cargar() {
+  el("zh").textContent = ORACIONES[i][0];
+  el("py").textContent = ORACIONES[i][1];
+  el("es").textContent = ORACIONES[i][2];
+  el("es").className = "";
+  el("n").textContent = (i + 1) + " / " + ORACIONES.length;
+  revelada = false;
+}
+
+function avanzar() {
+  if (!revelada) {
+    el("es").className = "visible";
+    revelada = true;
+  } else {
+    i = (i + 1) % ORACIONES.length;
+    cargar();
+  }
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  avanzar();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat) {
+    e.preventDefault();
+    avanzar();
+  }
+});
+
+cargar();
+</script>
+</body>
+</html>
